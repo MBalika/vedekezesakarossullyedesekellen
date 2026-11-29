@@ -104,7 +104,7 @@ const HASH_TAB = { melytomorites: 'mech:m1', dinamikus: 'mech:m2', kotomzs: 'mec
 function hashTab() {
   const t = HASH_TAB[decodeURIComponent(location.hash.slice(1))]; if (!t) return;
   const [g, k] = t.split(':'); window.U.openTab(g, k);
-  const tabs = document.querySelector(`.tabs[data-group="${g}"]`); if (!tabs) return;
+  const tabs = document.querySelector(`.tabs[data-group="${g}"]`); if (!tabs || (window.__keepPos && window.__keepPos.restoring)) return;   // frissítéskor a keep-pos áll vissza
   const go = () => { const tb = document.querySelector('.topbar'); scrollTo({ top: Math.max(0, tabs.getBoundingClientRect().top + scrollY - (tb ? tb.offsetHeight : 0) - 12), behavior: 'instant' }); };
   go(); addEventListener('load', () => { go(); setTimeout(go, 700); }, { once: true });
 }

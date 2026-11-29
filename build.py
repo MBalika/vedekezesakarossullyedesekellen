@@ -8,6 +8,10 @@ JS-karakterláncok) az i18n/en_*.tsv párjai szerint cseréli (i18n/.en/), és a
 változik és nincs hozzá fordítás, az angol build leáll (a hiányzók: i18n/missing.tsv). A magyar forrásba az angolhoz
 szükséges kapcsokat (EN jelző, nyelvváltó, angol tördelési szabályok) az i18n/prep_hu.py teszi bele.
 """
+def _kp(h):  # frissítéskor ugyanott marad az oldal (közös keep-pos.min.js a <head> elején)
+    import pathlib as _p
+    js = (_p.Path(__file__).resolve().parent / 'keep-pos.min.js').read_text(encoding='utf-8')
+    return h if '/*keep-pos*/' in h else h.replace('<head>', '<head>\n<script>' + js + '</script>', 1)
 import json, os, re, sys, glob, shutil, subprocess, pathlib
 
 def _bxt(h):  # dobozcímek középre (formázás skill) – boxtitle.inc.html a build.py mellett
@@ -90,7 +94,7 @@ def build(src, out, lang):
         for x, y in POST: assert html.count(x) == 1, x; html = html.replace(x, y)
         html = re.sub(r'https://bme-alapozas\.vercel\.app/((?:telek|ar-labor)/)(?=["\'])', lambda m: 'https://bme-alapozas.vercel.app/' + m.group(1) + 'en', html)   # Egy telek – egy félév, AR labor
         for s in EN_SITES: html = re.sub(rf'https://{s}\.vercel\.app/?(#[\w-]+)?(?=["\'])', lambda m, s=s: f'https://{s}.vercel.app/en' + (m.group(1) or ''), html)
-    (R / out).write_text(_bxt(html))
+    (R / out).write_text(_kp(_bxt(html)))
     print(out, len(html) // 1024, 'KB')
 
 
