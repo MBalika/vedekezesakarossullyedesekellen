@@ -31,7 +31,6 @@ cb3f0cc	sandy, silty soil
 410737e	if the bearing layer is deep
 895ac60	pile, diaphragm wall
 2020939	often the simplest and fastest
-d10799d	Larger foundation area → lower contact pressure. Deeper foundation level → a better bearing layer and more excavated soil. But does the settlement always decrease? <b>Rotate the 3D model, drag the sliders</b> and watch the stress bulb, the influence depth and the settlement!
 1732a20	2D section
 094a66e	drag: rotate · wheel: zoom
 bd6dc05	<b>Challenge:</b> <span id="rChal"></span><br><span class="src">Cost index (concrete + earthworks, initial design = 100): <b class="mono" id="rCost"></b></span>

@@ -45,8 +45,8 @@ window.U.seg = seg;
      (a korábbi scrollIntoView megállította a menüre kattintva induló görgetést) */
   const centerTab = (a) => { if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return; nav.scrollTo({ left: Math.max(0, a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2), behavior: 'smooth' }); };
   /* a horgonyok a ragadós fejléc alá érkeznek, a fejléc tényleges magasságával számolva */
-  const pad = () => { if (bar) document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 10) + 'px'; };
-  pad(); addEventListener('resize', pad); addEventListener('load', pad);
+  const pad = () => { if (bar) { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 10) + 'px'; document.documentElement.style.setProperty('--tbh', bar.offsetHeight + 'px'); } };
+  pad(); addEventListener('resize', pad); addEventListener('load', pad); if (bar && window.ResizeObserver) new ResizeObserver(pad).observe(bar);
   /* menükattintás: görgetés a fejezetre, a végén ellenőrzés – ha közben feljebb valami magasabb lett (képek, ábrák), utánaigazít */
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;

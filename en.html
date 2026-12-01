@@ -294,7 +294,7 @@ svg text{font-family:var(--fb)}
 .qres b{font:800 40px var(--fh);color:var(--ci)}
 
 /* ---- igaz/hamis ---- */
-.tfbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tfbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;position:sticky;top:var(--tbh,120px);z-index:5;background:var(--bg);padding:10px 0;box-shadow:0 8px 12px -10px rgba(22,32,30,.25)}
 .tfscore{font:700 15px var(--fb)}
 .tfscore b{font:800 22px var(--fm);color:var(--ci)}
 .tfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -672,6 +672,78 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
 .xref b { font-size: 13.5px; line-height: 1.25; }
 .xref small { color: var(--mute); font-size: 12.5px; line-height: 1.35; text-align: left; hyphens: manual; }
 
+/* ---- Teszt és fogalomtár: rendező játék, fogalomtár ---- */
+#teszt .sub-h + p{margin-top:-6px}
+.srt{margin-top:12px;padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.srt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.srt-score{font:500 14px var(--fb);color:var(--ink2)}
+.srt-score b{color:var(--ink);font-family:var(--fm)}
+.srt-sp{flex:1}
+.srt-pool{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;min-height:58px;padding:14px;border:1.5px dashed var(--line);border-radius:var(--r2);background:var(--card2)}
+.srt-chip{max-width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 14px/1.3 var(--fb);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s,box-shadow .15s;text-align:center}
+.srt-chip:hover{border-color:var(--sky)}
+.srt-chip.sel{border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 25%,transparent)}
+.srt-chip.drag{position:relative;z-index:30;cursor:grabbing;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:none}
+.srt-chip.placed{cursor:default;touch-action:auto}
+.srt-bin[data-k=j] .srt-chip.placed{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:var(--ok-soft)}
+.srt-bin[data-k=r] .srt-chip.placed{border-color:color-mix(in srgb,var(--bad) 50%,var(--line));background:var(--coral-soft)}
+.srt-chip.bad{animation:srtShake .35s}
+@keyframes srtShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.srt-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.srt-bin{border:2px solid var(--line);border-radius:var(--r2);background:var(--card);min-height:150px;padding:12px;transition:border-color .15s,background .15s}
+.srt-bin[data-k=j]{border-top:5px solid var(--ok)}
+.srt-bin[data-k=r]{border-top:5px solid var(--bad)}
+.srt-bin.armed{cursor:pointer;border-style:dashed}
+.srt-bin.hover,.srt-bin.armed:hover{background:var(--card2)}
+.srt-bin-h{text-align:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line2)}
+.srt-bin-h b{display:block;font:800 21px/1.2 var(--fh)}
+.srt-bin[data-k=j] .srt-bin-h b{color:var(--ok)}
+.srt-bin[data-k=r] .srt-bin-h b{color:var(--bad)}
+.srt-bin-h small{display:block;margin-top:2px;color:var(--mute);font-size:13px}
+.srt-bin-l{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.srt-fb{margin-top:14px;padding:14px 18px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line);text-align:center;font-size:15px;line-height:1.5;color:var(--ink2)}
+.srt-fb b{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+.srt-fb[data-s=ok]{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.srt-fb[data-s=bad]{background:var(--coral-soft);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.srt-fb[data-s=done]{background:var(--sky-soft);border-color:color-mix(in srgb,var(--sky) 45%,var(--line))}
+.tfbox{position:relative}
+.gl-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gl-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gl-in:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 22%,transparent)}
+.gl-cnt{font:500 13px var(--fm);color:var(--mute);white-space:nowrap}
+.gl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.gl-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 14px;font:700 13.5px var(--fb);cursor:pointer}
+.gl-chips button:hover{border-color:var(--gc,var(--sky))}
+.gl-chips button.on{background:var(--gc,var(--ink));border-color:var(--gc,var(--ink));color:var(--card)}
+.gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gl-i{position:relative;display:flex;flex-direction:column;min-width:0;padding:30px 16px 14px;border-radius:12px;border:1px solid var(--line);border-top:4px solid var(--gc);background:var(--card);box-shadow:var(--shadow);text-align:center}
+.gl-i[hidden]{display:none}
+.gl-tp{position:absolute;top:9px;left:0;right:0;font:500 10.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--gc)}
+.gl-i dt{font:800 16.5px/1.25 var(--fh);margin-bottom:6px}
+.gl-i dd{margin:0;display:flex;flex-direction:column;flex:1}
+main .gl-i dd p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:var(--ink2);text-align:center;text-align-last:center}
+.gl-i dd a{margin-top:auto;align-self:center;font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none}
+.gl-i dd a:hover{text-decoration:underline}
+.gl-none{grid-column:1/-1;text-align:center;color:var(--mute)}
+main .gl-back{text-align:center;margin:26px 0 0}
+.gl-back a{font-weight:700;color:var(--ink);text-decoration:none}
+@media (max-width:900px){.gl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .srt{padding:12px}
+  .srt-bar{justify-content:center;gap:8px}
+  .srt-score{flex-basis:100%;text-align:center}
+  .srt-sp{display:none}
+  .srt-bins{gap:8px}
+  .srt-bin{padding:8px;min-height:120px}
+  .srt-bin-h b{font-size:17px}
+  .srt-chip{padding:7px 11px;font-size:13.5px;border-radius:14px}
+  .srt-bin .srt-chip{padding:6px 9px;font-size:12.5px;border-radius:11px}
+  .gl-list{grid-template-columns:1fr}
+  .gl-bar{flex-direction:column;align-items:stretch;gap:6px}
+  .gl-cnt{text-align:center}
+  .tfbar{gap:6px 10px;padding:8px 0}
+}
+
 </style>
 <style id="bxt-css">
 /* Dobozcímek középre – formázás skill */
@@ -799,13 +871,14 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
       <a class="grp" href="#tervezoi" style="--dot:#f07a5c"><b>4</b>Design measures</a>
       <a href="#osszegzes" style="--dot:#6db2e2"><i></i>Summary</a>
       <a href="#videok" style="--dot:#6db2e2"><i></i>Video library</a>
-      <a href="#igazhamis" style="--dot:#6db2e2"><i></i>True/false</a>
+      <a href="#teszt" style="--dot:#6db2e2"><i></i>Test</a>
     </nav>
     <nav class="subnav" aria-label="Subsections">
       <div class="sn" data-sec="alapozas" style="--dot:#39c2a5"><a href="#talpnyomas"><span>1/A</span>Lower contact pressure</a><a href="#alapsik"><span>1/B</span>Deeper foundation level</a><a href="#szim3d" class="x"><span>1/A–B</span>3D simulator</a><a href="#talajcsere"><span>1/C</span>Soil replacement</a></div>
       <div class="sn" data-sec="tomorites" style="--dot:#e5ae47"><a href="#t-mech" data-open="mech:m1"><span>2/A</span>Deep compaction</a><a href="#t-mech" data-open="mech:m2"><span>2/B</span>Dynamic compaction</a><a href="#t-mech" data-open="mech:m3"><span>2/C</span>Stone pillar</a><a href="#t-mech" data-open="mech:m4"><span>2/D</span>Gravel pile</a></div>
       <div class="sn" data-sec="szilarditas" style="--dot:#a28ce8"><a href="#injmod" data-open="inj:i1" data-inj="0"><span>3/A</span>Permeation</a><a href="#injmod" data-open="inj:i1" data-inj="1"><span>3/B</span>Compaction</a><a href="#injmod" data-open="inj:i1" data-inj="2"><span>3/C</span>Rock fissure</a><a href="#injmod" data-open="inj:i1" data-inj="3"><span>3/D</span>Fracture/compensation</a><a href="#injmod" data-open="inj:i1" data-inj="4"><span>3/E</span>Void filling</a><a href="#t-inj" data-open="inj:i2"><span>3/F</span>Mass stabilisation</a></div>
       <div class="sn" data-sec="tervezoi" style="--dot:#f07a5c"><a href="#eloterheles"><span>4/A</span>Preloading</a><a href="#szerkezet"><span>4/B</span>Structural measures</a><a href="#sorrend"><span>4/C</span>Construction sequence</a><a href="#melyalap"><span>4/D</span>Deep foundations</a></div>
+      <div class="sn" data-sec="teszt" style="--dot:#6db2e2"><a href="#rendezo"><span>01</span>Sorting game</a><a href="#igazhamis"><span>02</span>True/false</a><a href="#fogalomtar"><span>03</span>Glossary</a></div>
       <div class="sn sn-all" data-sec="" style="--dot:#6db2e2"><span class="snl">The four method groups:</span><a href="#alapozas" style="--dot:#39c2a5"><span>1</span>A–C</a><a href="#tomorites" style="--dot:#e5ae47"><span>2</span>A–D</a><a href="#szilarditas" style="--dot:#a28ce8"><span>3</span>A–F</a><a href="#tervezoi" style="--dot:#f07a5c"><span>4</span>A–D</a></div>
     </nav>
   </div>
@@ -824,12 +897,12 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
         <div class="stat"><b>8</b><span>real-site videos</span></div>
         <div class="stat"><b>2</b><span>animated videos</span></div>
         <div class="stat"><b>20</b><span>interactive figures</span></div>
-        <div class="stat"><b>40</b><span>true/false statements</span></div>
+        <div class="stat"><b>40</b><span>true/false statements, 54 terms</span></div>
       </div>
       <div class="btns">
         <a class="btn pri" href="#attekintes">Start with the overview →</a>
         <a class="btn ghost" href="#videok">▶ Videos</a>
-        <a class="btn ghost" href="#igazhamis">True/false test</a>
+        <a class="btn ghost" href="#teszt">Test and glossary</a>
       </div>
     </div>
   </div>
@@ -1190,7 +1263,7 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
 <!-- ÖSSZEGZÉS -->
 <section class="chap c-sky" id="osszegzes"><div class="wrap">
   <div class="chhead"><div class="chnum">Σ</div><div><div class="kicker">Summary</div><h2>Which method, when?</h2><p class="lead">Now that you have met every method, try it out: set the soil, the groundwater level and the depth of the problem, and see which methods come into question. Below it is the summary table of the methods.</p></div></div>
-  <div class="sub-h"><span class="lt">★</span><h3>Method selector – which ones are possible?</h3></div>
+  <div class="sub-h" id="valaszto"><span class="lt">★</span><h3>Method selector – which ones are possible?</h3></div>
   <div class="sel" id="selector">
     <div class="panel"><div class="pb">
       <div class="q2"><h5>What is the problem soil?</h5><div class="seg" data-q="soil"><button data-v="szemcses">loose granular</button><button data-v="kotott" class="on">soft cohesive (clay)</button><button data-v="szerves">peat, organic</button><button data-v="feltoltes">fill</button></div></div>
@@ -1202,7 +1275,7 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
     </div></div>
     <div class="mlist" id="selList"></div>
   </div>
-  <div class="sub-h"><span class="lt">≡</span><h3>Summary table</h3></div>
+  <div class="sub-h" id="tablazat"><span class="lt">≡</span><h3>Summary table</h3></div>
   <div class="tscroll"><table class="t sumt">
     <thead><tr><th>Method</th><th>Suitable soil</th><th>Depth, typical data</th><th>Limitation, remark</th></tr></thead>
     <tbody>
@@ -1239,11 +1312,22 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
   </div>
 </div></section>
 
-<!-- IGAZ / HAMIS -->
-<section class="chap c-sky" id="igazhamis"><div class="wrap">
-  <div class="chhead"><div class="chnum">✓</div><div><div class="kicker">Final test</div><h2>40 true or false statements</h2><p class="lead">Decide on each one – you get an explanation straight after answering.</p></div></div>
-  <div class="tfbar"><div class="tfscore" id="tfScore"></div><button class="chip" id="tfReset">↺ Start again</button></div>
-  <div class="tfgrid" id="tfGrid"></div>
+<!-- TESZT ÉS FOGALOMTÁR -->
+<section class="chap c-sky" id="teszt"><div class="wrap">
+  <div class="chhead"><div class="chnum">✓</div><div><div class="kicker">Final test · sorting game · true/false · glossary</div><h2>Test and glossary</h2><p class="lead">Check how much you remember from the four method groups! First decide whether fourteen decisions are good, then whether forty statements are true – you get a short explanation after every answer. At the end, the searchable glossary helps you revise.</p></div></div>
+  <div class="sub-h" id="rendezo"><span class="lt">01</span><h3>Good decision or mistake?</h3></div>
+  <p>Each situation appears in one of the method groups. Drag the cards into the right box, or tap a card and then the box.</p>
+  <div id="srt"></div>
+  <div class="sub-h" id="igazhamis"><span class="lt">02</span><h3>Forty true or false statements</h3></div>
+  <p>The statements follow the order of the method groups, from changing the foundation to the design measures. Answer all of them – your score is shown in the sticky bar.</p>
+  <div class="tfbox">
+    <div class="tfbar"><div class="tfscore" id="tfScore"></div><button class="chip" id="tfReset">↺ Start again</button></div>
+    <div class="tfgrid" id="tfGrid"></div>
+  </div>
+  <div class="sub-h" id="fogalomtar"><span class="lt">03</span><h3>Terms from A to Z</h3></div>
+  <p>The 54 terms of this page in alphabetical order. Search for a word or filter by method group, and use the “Go to the chapter” link to see where the term appears in the material.</p>
+  <div id="gloss"></div>
+  <p class="gl-back"><a href="#top">↑ Back to the top</a></p>
 </div></section>
 <section class="chap c-sky" id="tovabb"><div class="wrap">
   <div class="chhead"><div class="chnum">↗</div><div><div class="kicker">The rest of the series</div><h2>The Foundation Engineering modules</h2><p class="lead">Protection against harmful settlement is the second part of station 5. The other interactive modules present the steps of foundation design in the same system.</p></div></div>
@@ -1319,8 +1403,8 @@ window.U.seg = seg;
      (a korábbi scrollIntoView megállította a menüre kattintva induló görgetést) */
   const centerTab = (a) => { if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return; nav.scrollTo({ left: Math.max(0, a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2), behavior: 'smooth' }); };
   /* a horgonyok a ragadós fejléc alá érkeznek, a fejléc tényleges magasságával számolva */
-  const pad = () => { if (bar) document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 10) + 'px'; };
-  pad(); addEventListener('resize', pad); addEventListener('load', pad);
+  const pad = () => { if (bar) { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 10) + 'px'; document.documentElement.style.setProperty('--tbh', bar.offsetHeight + 'px'); } };
+  pad(); addEventListener('resize', pad); addEventListener('load', pad); if (bar && window.ResizeObserver) new ResizeObserver(pad).observe(bar);
   /* menükattintás: görgetés a fejezetre, a végén ellenőrzés – ha közben feljebb valami magasabb lett (képek, ábrák), utánaigazít */
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -2507,7 +2591,7 @@ const Q = {
     { q: 'How does a gravel pile differ from a stone pillar?', o: ['It is made of concrete', 'Only in granular soil', 'Larger diameter', 'Smaller-diameter granular columns'], a: 3, e: 'The principle is similar, but <b>smaller-diameter</b> columns – piles – of granular material are formed.' },
   ],
   q6: [
-    { q: 'What is the first step of grouting?', o: ['Mixing in the binder', 'Drilling', 'Load testing', 'Talajcsere'], a: 1, e: 'The first step of grouting is always <b>drilling the holes</b>: percussion, rotary or chisel drilling, or pipe driving.' },
+    { q: 'What is the first step of grouting?', o: ['Mixing in the binder', 'Drilling', 'Load testing', 'Soil replacement'], a: 1, e: 'The first step of grouting is always <b>drilling the holes</b>: percussion, rotary or chisel drilling, or pipe driving.' },
     { q: 'In which direction is cement grout injected?', o: ['From the bottom upwards, as the pipe is withdrawn', 'From the top downwards', 'Horizontally', 'It does not matter'], a: 0, e: 'Grouting must proceed <b>from the bottom upwards</b>, as the pipe is withdrawn.' },
     { q: 'How far apart are the perforated grout pipes typically placed?', o: ['every 5–10 cm', 'every 50–100 cm', 'every 5–10 m', 'every 20–30 m'], a: 1, e: 'The perforated (valved) grout pipes are typically placed in the holes <b>50–100 cm</b> apart.' },
     { q: 'In which grouting method does the void volume of the soil stay the same, with only the voids being filled?', o: ['Compaction', 'Fracture/compensation', 'Permeation', 'Void filling'], a: 2, e: '<b>Permeation</b> grouting fills the voids between the grains at low pressure, without disturbing the soil structure.' },
@@ -2530,15 +2614,11 @@ const Q = {
 };
 const TFI = [
   { s: 'The methods of protection can be combined with each other.', t: true, e: 'For example, soil replacement together with a lower contact pressure, or preloading with vertical drains.' },
-  { s: 'Stone columns also act as vertical drains.', t: true, e: 'The granular columns shorten the drainage path of the pore water, which speeds up consolidation.' },
-  { s: 'The duration of preloading can be shortened with vertical drains.', t: true, e: 'The drains shorten the drainage path, so consolidation is completed sooner.' },
-  { s: 'Dynamic compaction can be used without problems right next to existing buildings.', t: false, e: 'It causes strong vibrations, so it cannot be used next to buildings.' },
-  { s: 'Mass stabilisation is started from the middle of the soft, unstable area.', t: false, e: 'It starts from a stable area and advances from there.' },
   { s: 'Reducing the contact pressure always reduces the settlement proportionally.', t: false, e: 'A wider foundation is heavier, and the stresses reach deeper below it – the influence depth increases.' },
   { s: 'If there is sand below the soft clay, a wider foundation passes part of the stress on to the sand.', t: true, e: 'This is case A – here reducing the contact pressure is effective.' },
   { s: 'If there is soft clay below the sand, widening may even increase the settlement.', t: true, e: 'Case B: the soft clay layer lower down receives more stress – “exactly the opposite of what we wanted”.' },
   { s: 'The influence depth is smaller below a wider foundation.', t: false, e: 'Greater: the depth of the effect is set by the width of the foundation.' },
-  { s: 'A strip footing deeper than 2–2.5 m is no longer economical.', t: true, e: 'In that case pad footings with ground beams or caisson foundations are advisable.' },
+  { s: 'A strip footing can economically be taken as deep as 4–5 m.', t: false, e: 'A strip footing deeper than 2–2.5 m is no longer economical – in that case pad footings with ground beams or caisson foundations are advisable.' },
   { s: 'Deepening the foundation level increases the embedment, and so the safety against bearing failure increases.', t: true, e: 'So the foundation width can also be reduced.' },
   { s: 'If the weight of the excavated soil is greater than that of the structure, with a rigid raft the structure can be practically immobile.', t: true, e: 'The resultant of the effective stresses transferred to the subsoil is “negative” – this is the principle of the compensated foundation.' },
   { s: 'Replacement soil can be compacted well below the water table.', t: false, e: 'Soil replacement can generally be done only above the water table.' },
@@ -2550,22 +2630,26 @@ const TFI = [
   { s: 'Deep compaction is most effective in cohesive, clayey soils.', t: false, e: 'It is for compacting loose granular soils and fills – in cohesive soil a gravel pile may be considered.' },
   { s: 'In dynamic compaction, a 6–30 t pounder is dropped from a height of 10–30 m.', t: true, e: 'The pounder weighs 6–30 t and the drop height is 10–30 m; the effect extends to a depth of max. 6–8 m.' },
   { s: 'Dynamic compaction is effective to a depth of 20–30 m.', t: false, e: 'Effective to a depth of max. 6–8 m.' },
+  { s: 'Dynamic compaction can be used without problems right next to existing buildings.', t: false, e: 'It causes strong vibrations, so it cannot be used next to buildings.' },
   { s: 'In dynamic compaction, rest periods are used between the phases.', t: true, e: 'The design parameters include the duration of the rest periods.' },
   { s: 'Stone pillars are effective in cohesive and organic soils.', t: true, e: 'The pounding rig “works” the granular material into the very soft subsoil.' },
   { s: 'A gravel pile has a larger diameter than a stone pillar.', t: false, e: 'Smaller-diameter columns of granular material are formed.' },
+  { s: 'Stone columns also act as vertical drains.', t: true, e: 'The granular columns shorten the drainage path of the pore water, which speeds up consolidation.' },
   { s: 'Fine sand and silt can also be grouted well with cement grout.', t: false, e: 'Only sand-gravel coarser than 0.8–1 mm, or fissured cohesive soil.' },
   { s: 'In cement grouting the perforated pipes are placed every 50–100 cm, at a pressure of 7–10 atm.', t: true, e: 'Through them the cement grout or cement-sand mortar is injected, from the bottom upwards as the pipe is withdrawn.' },
   { s: 'In permeation grouting the void volume of the soil does not change; only the voids are filled.', t: true, e: 'The grains stay in place; the grout fills the voids at low pressure without disturbing the soil structure.' },
-  { s: 'Silty and clayey soil can also be improved by compaction grouting.', t: true, e: 'The stiff mortar bulbs do not penetrate the pores but displace and compact the surrounding soil – so it can also be used in fine-grained soil.' },
-  { s: 'The two-component grout expands and forms a hard geocomposite with the soil.', t: true, e: 'It increases the cohesion and reduces the pore volume.' },
-  { s: 'During retrofit grouting the movement of the building is monitored by laser measurement.', t: true, e: 'During injection at 7–10 bar the movement of the building is followed with a laser level – injection stops if it rises.' },
+  { s: 'In compaction grouting the mortar penetrates the pores and fills the voids.', t: false, e: 'The stiff mortar bulbs do not penetrate the pores but displace and compact the surrounding soil – so it can also be used in silty and clayey soil.' },
+  { s: 'Two-component resin grouting is most effective in clay.', t: false, e: 'It works in sandy and silty soil, not in clay; it expands and forms a hard geocomposite with the soil – it is used for retrofit strengthening.' },
+  { s: 'Fracture/compensation grouting is most often used in tunnelling.', t: true, e: 'For settlement compensation and lifting buildings back: the grout sheets formed in the cracks forced open under high pressure lift the soil.' },
+  { s: 'Mass stabilisation is started from the middle of the soft, unstable area.', t: false, e: 'It starts from a stable area and advances from there.' },
   { s: 'The mixing head of mass stabilisation covers an area of about 1.2 m² per step.', t: true, e: 'The 1.5 m wide, Ø 0.95 m mixing head covers ~1.2 m² per step.' },
-  { s: 'On average, 0.5–0.8 m³ of soil per minute can be mixed by mass stabilisation.', t: true, e: 'Its depth is usually not more than 5 m.' },
+  { s: 'The depth of mass stabilisation is usually 10–15 m.', t: false, e: 'It is usually not more than 5 m; on average 0.5–0.8 m³ of soil per minute can be mixed.' },
   { s: 'The stabilised area reaches its final bearing capacity immediately.', t: false, e: 'Not at once – if necessary, a load-distributing layer (geotextile, geogrid, granular material) is built.' },
   { s: 'With preloading, part of the settlement is “forced out” before construction.', t: true, e: 'Afterwards a much smaller specific compression of a precompressed layer has to be expected.' },
+  { s: 'The waiting time of preloading cannot be shortened even with vertical drains.', t: false, e: 'It can: the drains shorten the drainage path of the pore water, so consolidation is completed sooner.' },
   { s: 'At El Moro the ballast was removed all at once, before construction of the superstructure began.', t: false, e: 'It was reduced day by day, by the same amount as the weight built in – the total weight stayed nearly constant.' },
-  { s: 'In an area prone to settlement, a statically indeterminate structure should be designed if possible.', t: false, e: 'Determinate – with pinned connections no additional internal forces develop in the load-bearing structure; the infill masonry, however, can still crack due to the distortion.' },
   { s: 'Long building parts with different loads are best separated by a settlement joint.', t: true, e: 'It is needed anyway because of thermal expansion.' },
+  { s: 'In an area prone to settlement, a statically indeterminate structure should be designed if possible.', t: false, e: 'Determinate – with pinned connections no additional internal forces develop in the load-bearing structure; the infill masonry, however, can still crack due to the distortion.' },
   { s: 'For structures with large settlement, utility connections are made with an oval opening, a flexible pipe and a sleeve.', t: true, e: 'This way the pipe can follow the movement.' },
   { s: 'The structural parts sensitive to settlement should be built as early as possible.', t: false, e: 'As late as possible.' },
   { s: 'In many cases deep foundations are the simplest, fastest and cheapest solution.', t: true, e: 'If a shallow foundation gives unacceptable settlements.' },
@@ -2665,6 +2749,217 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   $$('[data-ytc]').forEach((el) => ytCard(el, el.dataset.ytc));
   $$('[data-ytm]').forEach((el) => ytMini(el, el.dataset.ytm));
+})();
+
+</script>
+<script>
+/* ===== Teszt és fogalomtár: rendező játék, fogalomtár ===== */
+(function teszt() {
+  const { $, $$, EN } = window.U;
+  // elem-készítő: h('div', { class: 'x', html: '…' }, gyerek, …)
+  const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'html') e.innerHTML = v; else if (v === true) e.setAttribute(k, ''); else e.setAttribute(k, v); } kids.forEach((c) => { if (c != null) e.append(c); }); return e; };
+
+  /* ---------- rendező játék: jó döntés vagy hiba? ---------- */
+  const SRT = [
+    { k: 'j', t: 'A wider footing when there is sand below the soft clay', e: 'Case A: the wider footing transfers part of the stress to the less compressible sand lower down (1/A).' },
+    { k: 'r', t: 'A wider footing when there is soft clay below the sand', e: 'Case B: on widening, the soft clay lower down receives more stress, and the settlement may even increase (1/A).' },
+    { k: 'j', t: 'A basement when a better layer lies a few metres down', e: 'The foundation level may reach a better layer, and the excavated soil relieves the subsoil – the principle of a compensated foundation (1/B).' },
+    { k: 'r', t: 'Soil replacement below the groundwater', e: 'Below the groundwater the replacement soil cannot be compacted properly – soil replacement is generally only possible above the groundwater (1/C).' },
+    { k: 'j', t: 'Deep compaction in loose sand or fill', e: 'Vibroflotation is for compacting loose granular soils and fills; above about 10–12 % fines content it is no longer effective (2/A).' },
+    { k: 'r', t: 'Dynamic compaction next to an existing building', e: 'The 6–30 t weight causes strong vibration – it cannot be used near buildings (2/B).' },
+    { k: 'j', t: 'Stone pillars in very soft, organic soil', e: 'The rammed granular material compacts the soft subsoil, and load-bearing pillars of Ø 2.0–3.5 m are formed (2/C).' },
+    { k: 'r', t: 'Cement injection into fine sand or silt', e: 'The cement grains cannot enter fine pores: only soil coarser than 0.8–1 mm can be grouted with cement (3/A).' },
+    { k: 'j', t: 'Compaction grouting in silty, clayey soil', e: 'The stiff mortar bulbs displace and compact the surrounding soil, so it can also be used in fine-grained soil (3/B).' },
+    { k: 'r', t: 'Mass stabilisation started from the middle of the soft area', e: 'Stabilisation must always start from stable ground – the rig chain stabilises the soil ahead of itself (3/F).' },
+    { k: 'j', t: 'Preloading with vertical drains', e: 'The drains shorten the drainage path of the pore water: consolidation, and so the waiting time, is shorter (4/A).' },
+    { k: 'r', t: 'A rigid-jointed frame with infill masonry on ground prone to settlement', e: 'Additional internal forces develop in the rigid connections, and the brittle masonry cracks too – a statically determinate structure is preferable (4/B).' },
+    { k: 'j', t: 'A settlement joint between differently loaded parts of the building', e: 'Long, differently loaded parts of the building can then settle independently of each other (4/B).' },
+    { k: 'r', t: 'Building the settlement-sensitive parts as early as possible', e: 'The other way round: the parts of the structure that are sensitive to settlement are built as late as possible (4/C).' },
+  ];
+  function initSorter() {
+    const host = $('#srt'); if (!host) return;
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const score = h('span', { class: 'srt-score' });
+    const bSol = h('button', { type: 'button', class: 'chip' }, 'Solution'), bRe = h('button', { type: 'button', class: 'chip' }, '↺ Start again');
+    const pool = h('div', { class: 'srt-pool', 'aria-label': 'Situations waiting to be sorted' });
+    const mkBin = (k, t, sub) => h('div', { class: 'srt-bin', role: 'button', tabindex: '0', 'data-k': k }, h('div', { class: 'srt-bin-h', html: `<b>${t}</b><small>${sub}</small>` }), h('div', { class: 'srt-bin-l' }));
+    const binJ = mkBin('j', 'Good decision', 'reduces harmful settlement'), binR = mkBin('r', 'Mistake', 'has no effect, or makes it worse');
+    const fb = h('div', { class: 'srt-fb', 'aria-live': 'polite' });
+    host.classList.add('srt');
+    host.append(h('div', { class: 'srt-bar' }, score, h('span', { class: 'srt-sp' }), bSol, bRe), pool, h('div', { class: 'srt-bins' }, binJ, binR), fb);
+    const bins = [binJ, binR];
+    let st, sel = null;
+    const upd = () => { score.innerHTML = `Sorted: <b>${st.done}/${SRT.length}</b> · right first time: <b>${st.first}</b>`; };
+    const select = (i) => { sel = i; $$('.srt-chip', pool).forEach((c) => c.classList.toggle('sel', +c.dataset.i === i)); bins.forEach((b) => b.classList.toggle('armed', i !== null)); };
+    const binAt = (x, y) => bins.find((b) => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+    const place = (i, k, quiet) => {
+      const it = SRT[i], c = $(`.srt-chip[data-i="${i}"]`, host); if (!c || c.classList.contains('placed')) return;
+      if (it.k === k) {
+        if (!st.tried.has(i) && !quiet) st.first++;
+        st.done++; c.classList.remove('sel'); c.classList.add('placed');
+        $('.srt-bin-l', k === 'j' ? binJ : binR).append(c);
+        if (!quiet) { fb.dataset.s = 'ok'; fb.innerHTML = `<b>✓ ${it.t}</b>${it.e}`; }
+      } else {
+        st.tried.add(i); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+        fb.dataset.s = 'bad'; fb.innerHTML = `<b>✗ Not quite – ${it.t}</b>${it.e}`;
+      }
+      select(null); upd();
+      if (st.done === SRT.length && !quiet) { fb.dataset.s = 'done'; fb.innerHTML = `<b>Done!</b>You have sorted all ${SRT.length} situations, ${st.first} of them right first time.`; }
+    };
+    const chip = (i) => {
+      const c = h('button', { type: 'button', class: 'srt-chip', 'data-i': i, html: SRT[i].t });
+      let drag = null;
+      c.addEventListener('pointerdown', (e) => { if (c.classList.contains('placed')) return; drag = { x: e.clientX, y: e.clientY, on: false }; try { c.setPointerCapture(e.pointerId); } catch (x) { /* */ } });
+      c.addEventListener('pointermove', (e) => {
+        if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; c.classList.add('drag'); select(null); }
+        if (drag.on) { c.style.transform = `translate(${dx}px, ${dy}px)`; const b = binAt(e.clientX, e.clientY); bins.forEach((x) => x.classList.toggle('hover', x === b)); }
+      });
+      c.addEventListener('pointerup', (e) => {
+        if (!drag) return; const was = drag.on; drag = null; c.classList.remove('drag'); c.style.transform = ''; bins.forEach((x) => x.classList.remove('hover'));
+        if (c.classList.contains('placed')) return;
+        if (was) { const b = binAt(e.clientX, e.clientY); if (b) place(i, b.dataset.k); } else select(sel === i ? null : i);
+      });
+      c.addEventListener('pointercancel', () => { drag = null; c.classList.remove('drag'); c.style.transform = ''; });
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!c.classList.contains('placed')) select(sel === i ? null : i); } });
+      return c;
+    };
+    bins.forEach((b) => {
+      const go = () => { if (sel !== null) place(sel, b.dataset.k); };
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    const reset = () => {
+      st = { first: 0, done: 0, tried: new Set() }; sel = null;
+      pool.innerHTML = ''; bins.forEach((b) => { $('.srt-bin-l', b).innerHTML = ''; b.classList.remove('armed'); });
+      shuffle(SRT.map((x, i) => i)).forEach((i) => pool.append(chip(i)));
+      fb.dataset.s = ''; fb.innerHTML = '<b>Get started!</b>Drag the cards into the right box – or tap a card and then the box.';
+      upd();
+    };
+    bRe.addEventListener('click', reset);
+    bSol.addEventListener('click', () => { SRT.forEach((it, i) => place(i, it.k, true)); fb.dataset.s = 'done'; fb.innerHTML = '<b>Solution</b>Every situation is in its place. Press Start again to have another go.'; });
+    reset();
+  }
+
+  /* ---------- fogalomtár ---------- */
+  const TOPICS = [
+    { k: '0', t: 'Basics', c: 'sky' },
+    { k: '1', t: 'Changing the foundation', c: 'teal' },
+    { k: '2', t: 'Mechanical compaction', c: 'amber' },
+    { k: '3', t: 'Grouting, stabilisation', c: 'violet' },
+    { k: '4', t: 'Design measures', c: 'coral' },
+  ];
+  // go: a cél azonosítója; open: a megnyitandó fül (csoport:fül); inj: az injektálási módszer sorszáma
+  const GL = [
+    // alapok
+    { k: '0', t: 'Ground improvement', go: 'tomorites', d: 'Artificial improvement of the properties of soils below a foundation that are hazardous with regard to settlement – by introducing foreign material and/or by compacting the soil.' },
+    { k: '0', t: 'Influence depth', go: 'talpnyomas', d: 'The depth down to which the compression caused by the additional stress is taken into account: in Hungarian practice where Δσ<sub>z</sub> = σ<sub>g</sub>/5. Under a wider footing it is deeper.' },
+    { k: '0', t: 'Additional stress – p<sub>0</sub>', go: 'talpnyomas', d: 'The difference between the contact pressure and the geostatic stress at the foundation level: p<sub>0</sub> = σ<sub>base</sub> − σ<sub>g</sub>. This causes the compression – which is why excavation reduces it.' },
+    { k: '0', t: 'Kany’s stress calculation', go: 'talpnyomas', d: 'The additional vertical stress below a strip footing with the factors under the characteristic point: Δσ<sub>z</sub> = p<sub>0</sub> · k(z/B). The figures on this page use it.' },
+    { k: '0', t: 'Stress bulb', go: 'szim3d', d: 'The onion-shaped surface below the footing joining points of equal additional stress. It can be switched on in the 3D simulator; under a wider footing it reaches deeper.' },
+    { k: '0', t: 'Oedometer modulus – E<sub>oed</sub>', go: 'szim3d', d: 'The compression modulus of soil without lateral strain; summation by layers: s = Σ Δσ<sub>z</sub> · Δh / E<sub>oed</sub>.' },
+    { k: '0', t: 'Differential settlement', go: 'attekintes', d: 'The difference between the settlements of two points of the foundation – it distorts the structure and cracks the walls. How much can be tolerated is covered in the Settlement of shallow foundations module.' },
+    // 1. alapozás átalakítása
+    { k: '1', t: 'Lower contact pressure', go: 'talpnyomas', d: 'A larger foundation area means lower contact pressure. Yet the settlement does not decrease proportionally: the footing is heavier, and the stress reaches deeper below it – the influence depth increases.' },
+    { k: '1', t: 'Cases A and B', go: 'talpnyomas', d: 'Case A: soft clay on top, sand below – widening is effective. Case B: sand on top, soft clay below – under the wider footing the clay receives more stress, and the settlement may even increase.' },
+    { k: '1', t: 'Deeper foundation level', go: 'alapsik', d: 'Considered when a less compressible, better bearing layer lies within a few metres. The embedment and the safety against bearing failure increase, and the footing width can be reduced.' },
+    { k: '1', t: 'Embedment', go: 'alapsik', d: 'The thickness of soil beside the footing above the foundation level. It is larger with a deeper foundation level, which increases the safety against bearing failure.' },
+    { k: '1', t: 'Pad footings with ground beams', go: 'alapsik', d: 'A strip footing deeper than 2–2.5 m is no longer economical: pad footings (or caisson foundations) are used instead, tied together at the top by ground beams.' },
+    { k: '1', t: 'Twofold effect of a basement', go: 'alapsik', d: 'The foundation level may reach a deeper bearing layer, and the weight of the excavated soil relieves the subsoil.' },
+    { k: '1', t: 'Compensated foundation', go: 'alapsik', d: 'As much soil is excavated as the weight that the structure puts back. If the excavated soil is heavier, with a sufficiently stiff RC raft the structure hardly moves at all.' },
+    { k: '1', t: 'Cost index', go: 'szim3d', d: 'In the 3D simulator, the concrete and earthworks compared with the initial design (= 100): it shows what the smaller settlement costs.' },
+    { k: '1', t: 'Soil replacement', go: 'talajcsere', d: 'Replacing the highly compressible soil below the foundation level with sandy gravel, crushed stone or crushed concrete, compacted in layers of at most 30 cm, above the groundwater; usually 50–80 cm thick.' },
+    { k: '1', t: 'Load spread angle – ϑ', go: 'tcssim', d: 'In the replacement layer the load spreads at the angle ϑ and is distributed over a width of B + 2·v·tan ϑ at its bottom – so the excavation is v·tan ϑ wider than the footing on each side.' },
+    { k: '1', t: 'Check at the bottom of the replacement layer', go: 'talajcsere', d: 'Safety against bearing failure must be verified both in the replacement layer and in the soil below its bottom: σ<sub>2</sub> = P/(B + 2·v·tan ϑ) + γ<sub>1</sub>·v.' },
+    { k: '1', t: 'Geotextile, geogrid', go: 'talajcsere', d: 'A separating and reinforcing synthetic layer: it may be needed under the replacement layer in soil replacement, and in the load transfer layer of mass stabilisation.' },
+    // 2. mechanikai tömörítés
+    { k: '2', t: 'Deep compaction (vibroflotation)', go: 't-mech', open: 'mech:m1', d: 'A deep vibrator of 25–40 cm diameter penetrates with water jetting, then compacts the soil while being withdrawn and backfilled with gravel. For loose granular soil and fill (fines content below about 10–12 %).' },
+    { k: '2', t: 'Deep vibrator', go: 't-mech', open: 'mech:m1', d: 'A vibrating tube suspended from a crane that penetrates under its own weight to the bottom of the zone to be improved; in vibroflotation it is helped by water jetting.' },
+    { k: '2', t: 'Dynamic compaction', go: 't-mech', open: 'mech:m2', d: 'Dropping a 6–30 t weight from 10–30 m; effective to a depth of at most 6–8 m, in loose granular deposits and fills, over large areas. Strong vibration – not next to buildings.' },
+    { k: '2', t: 'Ménard–Mayne estimate', go: 't-mech', open: 'mech:m2', d: 'The depth of improvement of dynamic compaction: d ≈ n·√(W·H) (W in tonnes, H in metres), n ≈ 0.5 for most soils. An estimate – the actual depth is confirmed by trial compaction.' },
+    { k: '2', t: 'Rest period', go: 't-mech', open: 'mech:m2', d: 'The pause between the phases of dynamic compaction. Its duration is one of the design parameters, along with the weight, the drop height, the grid and the number of drops.' },
+    { k: '2', t: 'Stone pillar', go: 't-mech', open: 'mech:m3', d: 'During pounding, granular material is fed under the weight and worked into the very soft subsoil by the tamping rig: it compacts the soil, and load-bearing pillars of Ø 2.0–3.5 m are formed.' },
+    { k: '2', t: 'Gravel pile (vibro stone column)', go: 't-mech', open: 'mech:m4', d: 'Similar to stone pillars, but granular columns of smaller diameter (Ø ≈ 0.6–1.0 m); a quiet, low-vibration method that also acts as a vertical drain.' },
+    { k: '2', t: 'Bottom-feed deep vibrator', go: 't-mech', open: 'mech:m4', d: 'A bottom-feed vibrator: it displaces the soil sideways and discharges the gravel at its tip; penetration is also helped by hydraulic pressure and compressed air.' },
+    // 3. injektálás, szilárdítás
+    { k: '3', t: 'Grouting', go: 't-inj', open: 'inj:i1', d: 'Placing a binder into the pores, cracks and voids of soil or rock through drilled or driven pipes. As the void volume decreases, strength and deformation behaviour improve.' },
+    { k: '3', t: 'Drilling', go: 't-inj', open: 'inj:i1', d: 'The first step of grouting: cased percussion drilling, bailer or chisel boring, rotary drilling, driving or vibrating in drill pipes.' },
+    { k: '3', t: 'Permeation grouting', go: 'injmod', open: 'inj:i1', inj: '0', d: 'It fills the voids at low pressure with a low-viscosity grout; the structure and the void volume of the soil do not change. In granular soil and coarse silt.' },
+    { k: '3', t: 'Cement injection', go: 'tablazat', d: 'Cement slurry or cement–sand mortar through perforated pipes (every 50–100 cm, 7–10 atm), from the bottom upwards. Only soil coarser than 0.8–1 mm can be grouted with cement.' },
+    { k: '3', t: 'Compaction grouting', go: 'injmod', open: 'inj:i1', inj: '1', d: 'Stiff mortar bulbs are formed in stages at higher pressure; they displace and compact the surrounding soil. It can also be used in silt and clay.' },
+    { k: '3', t: 'Rock fissure grouting', go: 'injmod', open: 'inj:i1', inj: '2', d: 'Filling the crack network of fissured rock in the manner of permeation grouting, with a cement-based grout: for rock slopes, tunnels, rock under foundations and sealing.' },
+    { k: '3', t: 'Fracture/compensation grouting', go: 'injmod', open: 'inj:i1', inj: '3', d: 'The soil is fractured with a fast-setting grout under high pressure, and the grout sheets that form lift it. Most often used in tunnelling, for settlement compensation and lifting back.' },
+    { k: '3', t: 'Void-filling grouting', go: 'injmod', open: 'inj:i1', inj: '4', d: 'Filling an existing void – a cellar, mine gallery or shaft – by gravity or at low pressure, with improved cement mortar, supplemented by expanding polyurethane foam.' },
+    { k: '3', t: 'Two-component resin', go: 'tablazat', d: 'An expanding grout that forms a hard geocomposite with the soil. It works in sandy and silty soil, not in clay; it is used for retrofit strengthening.' },
+    { k: '3', t: 'Mass stabilisation', go: 't-inj', open: 'inj:i2', d: 'Mixing the soil in place with a binder (lime, cement, gypsum, slag) using a mixing head mounted on an excavator. In peat and soft clay, usually not deeper than 5 m; it always starts from stable ground.' },
+    { k: '3', t: 'Deep mixing', go: 't-inj', open: 'inj:i2', d: 'Mixing the soil in place with a binder. Its types: column mixing, panel (partial) mixing and mass stabilisation.' },
+    { k: '3', t: 'Mixing head', go: 't-inj', open: 'inj:i2', d: 'The 1.5 m wide, Ø 0.95 m rotating head of mass stabilisation at the bottom of the mixing shaft: it covers ≈ 1.2 m² per step and mixes 0.5–0.8 m³ of soil per minute.' },
+    { k: '3', t: 'Load-distributing layer', go: 't-inj', open: 'inj:i2', d: 'The stabilised area does not reach its final bearing capacity immediately: if needed, a load transfer layer of geotextile, geogrid and granular material is placed on it.' },
+    // 4. tervezői eszközök
+    { k: '4', t: 'Preloading', go: 'eloterheles', d: 'A load placed in advance forces at least part of the compression of the subsoil; afterwards the layer behaves as a preloaded one, and the compression under the final load is much smaller.' },
+    { k: '4', t: 'Vertical drain', go: 'eloterheles', d: 'A drainage element built into the soil that shortens the drainage path of the pore water – so consolidation is faster and the waiting time of preloading shorter. A gravel pile acts in the same way.' },
+    { k: '4', t: 'Consolidation', go: 'plsim', d: 'The time-dependent compression of a saturated clay as the pore water drains out. In the simulator: U(t) = 1 − e<sup>−t/5</sup>, with t in months.' },
+    { k: '4', t: 'Waiting time – t<sub>p</sub>', go: 'plsim', d: 'The time for which the preload stays on the site. Afterwards the load is removed, and only then is the building placed.' },
+    { k: '4', t: 'Ballast', go: 'eloterheles', d: 'A temporary load on the rigid substructure. At El Moro it was placed up to the weight of the building (concrete blocks instead of gravel), then each day as much was removed as had been built in.' },
+    { k: '4', t: 'El Moro (Lotería Nacional)', go: 'eloterheles', d: 'José A. Cuevas’s building in Mexico City from the 1930s: compensated foundation and ballast. After excavation the bottom of the pit heaved by up to 127 cm.' },
+    { k: '4', t: 'Statically determinate structure', go: 'szerkezet', d: 'With hinged connections, columns, beams and slabs can rotate, so no additional internal forces develop under differential settlement. This is the aim on ground prone to settlement.' },
+    { k: '4', t: 'Stiff or flexible structure', go: 'szerkezet', d: 'The structure is either so stiff that it carries the stresses from differential settlement without damage, or so flexible that it follows the deformations without damage.' },
+    { k: '4', t: 'Infill masonry', go: 'szerkezet', d: 'A stiff, brittle wall built into a frame: it cannot follow the distortion of the frame opening, so it cracks. A hinged design is really advantageous where there is no such wall.' },
+    { k: '4', t: 'Settlement joint', go: 'tablazat', d: 'A structural separation between long parts of a building that are loaded differently, so that they can settle independently; it is needed anyway because of thermal expansion.' },
+    { k: '4', t: 'Flexible service connection', go: 'szerkezet', d: 'For a structure with large settlements: an oval wall opening, a flexible pipe and a protective sleeve – so the pipe can follow the movement.' },
+    { k: '4', t: 'Construction sequence', go: 'sorrend', d: 'The parts of the structure that are sensitive to settlement are built as late as possible. On saturated clay the build-up of pore water pressure calls for a slower rate of construction.' },
+    { k: '4', t: 'Staged loading', go: 'sorrend', d: 'For silos and liquid storage tanks the rate of loading can be controlled; for bridge abutments the settlement depends on the construction time of the backfill.' },
+    { k: '4', t: 'Deep foundation', go: 'melyalap', d: 'Piles, diaphragm walls: if a shallow foundation would give unacceptable settlements, this is in many cases the simplest, fastest and cheapest solution.' },
+  ];
+  function initGloss() {
+    const box = $('#gloss'); if (!box) return;
+    const norm = (x) => x.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const top = (k) => TOPICS.find((x) => x.k === k);
+    const bar = h('div', { class: 'gl-bar' });
+    const inp = h('input', { class: 'gl-in', type: 'search', placeholder: 'Search the terms… (e.g. drain, grouting, influence depth)', 'aria-label': 'Search the glossary' });
+    const cnt = h('span', { class: 'gl-cnt' });
+    bar.append(inp, cnt);
+    const chips = h('div', { class: 'gl-chips', role: 'group', 'aria-label': 'Filter by method group' });
+    const dl = h('dl', { class: 'gl-list' });
+    let topic = 'all';
+    const chip = (k, t, col) => { const b = h('button', { type: 'button', class: k === topic ? 'on' : null, style: col ? `--gc:var(--${col})` : null }, t); b.addEventListener('click', () => { topic = k; $$('button', chips).forEach((x) => x.classList.toggle('on', x === b)); render(); }); chips.append(b); };
+    chip('all', 'All'); TOPICS.forEach((x) => chip(x.k, x.t, x.c));
+    // angolul a névelő (the) nem számít a sorrendben
+    const items = GL.map((g) => ({ g, key: norm(g.t).replace(/^the\s+/, '') })).sort((a, b) => a.key.localeCompare(b.key, EN ? 'en' : 'hu')).map(({ g }) => {
+      const tp = top(g.k);
+      const d = h('div', { class: 'gl-i', style: `--gc:var(--${tp.c})` },
+        h('span', { class: 'gl-tp' }, tp.t), h('dt', { html: g.t }),
+        h('dd', {}, h('p', { html: g.d }), h('a', { href: '#' + g.go, 'data-open': g.open || null, 'data-inj': g.inj != null ? g.inj : null }, 'Go to the chapter →')));
+      return { d, k: g.k, s: norm(g.t + ' ' + g.d) };
+    });
+    const none = h('p', { class: 'gl-none', hidden: true }, 'No match – try a shorter part of the word.');
+    items.forEach((x) => dl.append(x.d)); dl.append(none);
+    const render = () => {
+      const q = norm(inp.value.trim()); let n = 0;
+      items.forEach((x) => { const on = (topic === 'all' || x.k === topic) && (!q || x.s.includes(q)); if (x.d.hidden === on) x.d.hidden = !on; if (on) n++; });
+      const txt = `${n} / ${GL.length} terms`; if (cnt.textContent !== txt) cnt.textContent = txt;
+      if (none.hidden !== !!n) none.hidden = !!n;
+    };
+    inp.addEventListener('input', render);
+    render();
+    box.append(bar, chips, dl);
+  }
+
+  /* ---------- más oldalról horgonnyal érkezve: a cél a ragadós fejléc alá kerüljön, akkor is, ha a később felépülő tartalom elmozdítja
+     (a fülekre mutató horgonyokat – #kavicscolop … – az app.js kezeli; frissítéskor a keep-pos dönt) ---------- */
+  const arrive = () => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id || id === 'top') return;
+    const el = document.getElementById(id); if (!el || !el.closest('main')) return;
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if ((nav && nav.type === 'reload') || (window.__keepPos && window.__keepPos.restoring)) return;
+    const bar = $('.topbar'); const go = () => scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 10), behavior: 'instant' });
+    const tms = [], EVS = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    const stop = () => { tms.forEach(clearTimeout); EVS.forEach((e) => removeEventListener(e, stop, true)); };
+    go(); [250, 700, 1400, 2200, 3300].forEach((ms) => tms.push(setTimeout(go, ms))); tms.push(setTimeout(stop, 3400));
+    EVS.forEach((e) => addEventListener(e, stop, { capture: true, passive: true }));
+  };
+
+  addEventListener('DOMContentLoaded', () => { initSorter(); initGloss(); requestAnimationFrame(arrive); });
 })();
 
 </script>

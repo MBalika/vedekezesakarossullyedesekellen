@@ -21,7 +21,7 @@ def _bxt(h):  # dobozcímek középre (formázás skill) – boxtitle.inc.html a
 R = pathlib.Path(__file__).parent
 I18N = R / 'i18n'
 SITE = 'https://vedekezesakarossullyedesekellen.vercel.app'
-CLASSIC = ['app.js', 'widgets1.js', 'widgets2.js', 'proc.js', 'data.js', 'yt.js', 'guard.js']
+CLASSIC = ['app.js', 'widgets1.js', 'widgets2.js', 'proc.js', 'data.js', 'yt.js', 'teszt.js', 'guard.js']
 FILES = ['index.src.html', *CLASSIC, 'sim3d.js']
 META = {
   'hu': ('Védekezés a káros süllyedések ellen',

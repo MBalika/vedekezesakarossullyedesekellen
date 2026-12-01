@@ -84,13 +84,11 @@ f86d9cf	<span>3/D</span>Fracture/compensation
 733caf5	<span>1/A</span>Lower contact pressure
 fd73365	If the calculated settlements are not acceptable, the original design has to be changed. The methods <b>can be combined</b> – the choice depends on the subsoil, the depth of the intervention and the cost. The page follows this order: within the four groups the subsections (1/A, 1/B …) follow one another.
 0777a9a	Four method groups – from the ground to the structure
-318b384	<a class="btn pri" href="#attekintes">Start with the overview →</a>⏎        <a class="btn ghost" href="#videok">▶ Videos</a>⏎        <a class="btn ghost" href="#igazhamis">True/false test</a>
 10bb626	<b>4</b><span>method groups, 17 subsections</span>
 47a95d2	If the calculated settlement or differential settlement is not acceptable with the chosen type of foundation, the design must be changed. Four method groups are available: changing the foundation, mechanical compaction, grouting and stabilisation, and design measures.
 dc94e67	<span class="snl">The four method groups:</span><a href="#alapozas" style="--dot:#39c2a5"><span>1</span>A–C</a><a href="#tomorites" style="--dot:#e5ae47"><span>2</span>A–D</a><a href="#szilarditas" style="--dot:#a28ce8"><span>3</span>A–F</a><a href="#tervezoi" style="--dot:#f07a5c"><span>4</span>A–D</a>
 0b266f2	<a href="#t-mech" data-open="mech:m1"><span>2/A</span>Deep compaction</a><a href="#t-mech" data-open="mech:m2"><span>2/B</span>Dynamic compaction</a><a href="#t-mech" data-open="mech:m3"><span>2/C</span>Stone pillar</a><a href="#t-mech" data-open="mech:m4"><span>2/D</span>Gravel pile</a>
 5cdad8e	<a href="#talpnyomas"><span>1/A</span>Lower contact pressure</a><a href="#alapsik"><span>1/B</span>Deeper foundation level</a><a href="#szim3d" class="x"><span>1/A–B</span>3D simulator</a><a href="#talajcsere"><span>1/C</span>Soil replacement</a>
-f63c4d0	<a href="#attekintes" style="--dot:#6db2e2"><i></i>Overview</a>⏎      <a class="grp" href="#alapozas" style="--dot:#39c2a5"><b>1</b>Changing the foundation</a>⏎      <a class="grp" href="#tomorites" style="--dot:#e5ae47"><b>2</b>Mechanical compaction</a>⏎      <a class="grp" href="#szilarditas" style="--dot:#a28ce8"><b>3</b>Grouting, stabilisation</a>⏎      <a class="grp" href="#tervezoi" style="--dot:#f07a5c"><b>4</b>Design measures</a>⏎      <a href="#osszegzes" style="--dot:#6db2e2"><i></i>Summary</a>⏎      <a href="#videok" style="--dot:#6db2e2"><i></i>Video library</a>⏎      <a href="#igazhamis" style="--dot:#6db2e2"><i></i>True/false</a>
 a080784	4/D Deep foundations
 ab6b80a	4/B–C Structural measures, construction sequence
 2a66f43	4/A Preloading

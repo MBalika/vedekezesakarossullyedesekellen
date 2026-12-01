@@ -4,8 +4,6 @@
 6f0d003	Mass stabilisation is started from the middle of the soft, unstable area.
 9580461	It causes strong vibrations, so it cannot be used next to buildings.
 237a4da	Dynamic compaction can be used without problems right next to existing buildings.
-ce5d5df	The drains shorten the drainage path, so consolidation is completed sooner.
-fe26b68	The duration of preloading can be shortened with vertical drains.
 0e28e48	The granular columns shorten the drainage path of the pore water, which speeds up consolidation.
 2420e82	Stone columns also act as vertical drains.
 ff87e34	For example, soil replacement together with a lower contact pressure, or preloading with vertical drains.

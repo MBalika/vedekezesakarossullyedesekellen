@@ -31,7 +31,6 @@ dfd9f82	<div class="r"><span>σ<sub>1</sub> at foundation level (P/B)</span><b>$
 3f75bcb	groundwater
 2bd914b	underlying layer – compressible (γ_{2})
 0e525ca	cover layer (γ_{0})
-cf23377	In that case pad footings with ground beams or caisson foundations are advisable.
 46f1ef4	A strip footing deeper than <b>2–2.5 m</b> is not economical – then pad footings with ground beams or caisson foundations come into consideration.
 a867aed	Initial design: <b class="mono">${fmt(base.s, 0)} mm</b> → now <b class="mono" style="color:${d <= 0 ? css('--ok') : css('--coral')}">${d > 0 ? '+' : ''}${pct(d)}</b>
 d926b9b	 <br>⚠ <b>D > 2.5 m:</b> a strip footing this deep is no longer economical – pad footings with ground beams, caisson foundations or a basement may be considered.

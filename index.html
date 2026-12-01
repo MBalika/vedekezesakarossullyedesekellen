@@ -295,7 +295,7 @@ svg text{font-family:var(--fb)}
 .qres b{font:800 40px var(--fh);color:var(--ci)}
 
 /* ---- igaz/hamis ---- */
-.tfbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tfbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;position:sticky;top:var(--tbh,120px);z-index:5;background:var(--bg);padding:10px 0;box-shadow:0 8px 12px -10px rgba(22,32,30,.25)}
 .tfscore{font:700 15px var(--fb)}
 .tfscore b{font:800 22px var(--fm);color:var(--ci)}
 .tfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -673,6 +673,78 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
 .xref b { font-size: 13.5px; line-height: 1.25; }
 .xref small { color: var(--mute); font-size: 12.5px; line-height: 1.35; text-align: left; hyphens: manual; }
 
+/* ---- Teszt és fogalomtár: rendező játék, fogalomtár ---- */
+#teszt .sub-h + p{margin-top:-6px}
+.srt{margin-top:12px;padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.srt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.srt-score{font:500 14px var(--fb);color:var(--ink2)}
+.srt-score b{color:var(--ink);font-family:var(--fm)}
+.srt-sp{flex:1}
+.srt-pool{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;min-height:58px;padding:14px;border:1.5px dashed var(--line);border-radius:var(--r2);background:var(--card2)}
+.srt-chip{max-width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 14px/1.3 var(--fb);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s,box-shadow .15s;text-align:center}
+.srt-chip:hover{border-color:var(--sky)}
+.srt-chip.sel{border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 25%,transparent)}
+.srt-chip.drag{position:relative;z-index:30;cursor:grabbing;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:none}
+.srt-chip.placed{cursor:default;touch-action:auto}
+.srt-bin[data-k=j] .srt-chip.placed{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:var(--ok-soft)}
+.srt-bin[data-k=r] .srt-chip.placed{border-color:color-mix(in srgb,var(--bad) 50%,var(--line));background:var(--coral-soft)}
+.srt-chip.bad{animation:srtShake .35s}
+@keyframes srtShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.srt-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.srt-bin{border:2px solid var(--line);border-radius:var(--r2);background:var(--card);min-height:150px;padding:12px;transition:border-color .15s,background .15s}
+.srt-bin[data-k=j]{border-top:5px solid var(--ok)}
+.srt-bin[data-k=r]{border-top:5px solid var(--bad)}
+.srt-bin.armed{cursor:pointer;border-style:dashed}
+.srt-bin.hover,.srt-bin.armed:hover{background:var(--card2)}
+.srt-bin-h{text-align:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line2)}
+.srt-bin-h b{display:block;font:800 21px/1.2 var(--fh)}
+.srt-bin[data-k=j] .srt-bin-h b{color:var(--ok)}
+.srt-bin[data-k=r] .srt-bin-h b{color:var(--bad)}
+.srt-bin-h small{display:block;margin-top:2px;color:var(--mute);font-size:13px}
+.srt-bin-l{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.srt-fb{margin-top:14px;padding:14px 18px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line);text-align:center;font-size:15px;line-height:1.5;color:var(--ink2)}
+.srt-fb b{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+.srt-fb[data-s=ok]{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.srt-fb[data-s=bad]{background:var(--coral-soft);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.srt-fb[data-s=done]{background:var(--sky-soft);border-color:color-mix(in srgb,var(--sky) 45%,var(--line))}
+.tfbox{position:relative}
+.gl-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gl-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gl-in:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 22%,transparent)}
+.gl-cnt{font:500 13px var(--fm);color:var(--mute);white-space:nowrap}
+.gl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.gl-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 14px;font:700 13.5px var(--fb);cursor:pointer}
+.gl-chips button:hover{border-color:var(--gc,var(--sky))}
+.gl-chips button.on{background:var(--gc,var(--ink));border-color:var(--gc,var(--ink));color:var(--card)}
+.gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gl-i{position:relative;display:flex;flex-direction:column;min-width:0;padding:30px 16px 14px;border-radius:12px;border:1px solid var(--line);border-top:4px solid var(--gc);background:var(--card);box-shadow:var(--shadow);text-align:center}
+.gl-i[hidden]{display:none}
+.gl-tp{position:absolute;top:9px;left:0;right:0;font:500 10.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--gc)}
+.gl-i dt{font:800 16.5px/1.25 var(--fh);margin-bottom:6px}
+.gl-i dd{margin:0;display:flex;flex-direction:column;flex:1}
+main .gl-i dd p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:var(--ink2);text-align:center;text-align-last:center}
+.gl-i dd a{margin-top:auto;align-self:center;font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none}
+.gl-i dd a:hover{text-decoration:underline}
+.gl-none{grid-column:1/-1;text-align:center;color:var(--mute)}
+main .gl-back{text-align:center;margin:26px 0 0}
+.gl-back a{font-weight:700;color:var(--ink);text-decoration:none}
+@media (max-width:900px){.gl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .srt{padding:12px}
+  .srt-bar{justify-content:center;gap:8px}
+  .srt-score{flex-basis:100%;text-align:center}
+  .srt-sp{display:none}
+  .srt-bins{gap:8px}
+  .srt-bin{padding:8px;min-height:120px}
+  .srt-bin-h b{font-size:17px}
+  .srt-chip{padding:7px 11px;font-size:13.5px;border-radius:14px}
+  .srt-bin .srt-chip{padding:6px 9px;font-size:12.5px;border-radius:11px}
+  .gl-list{grid-template-columns:1fr}
+  .gl-bar{flex-direction:column;align-items:stretch;gap:6px}
+  .gl-cnt{text-align:center}
+  .tfbar{gap:6px 10px;padding:8px 0}
+}
+
 </style>
 <style id="bxt-css">
 /* Dobozcímek középre – formázás skill */
@@ -800,13 +872,14 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
       <a class="grp" href="#tervezoi" style="--dot:#f07a5c"><b>4</b>Tervezői eszközök</a>
       <a href="#osszegzes" style="--dot:#6db2e2"><i></i>Összegzés</a>
       <a href="#videok" style="--dot:#6db2e2"><i></i>Videótár</a>
-      <a href="#igazhamis" style="--dot:#6db2e2"><i></i>Igaz/hamis</a>
+      <a href="#teszt" style="--dot:#6db2e2"><i></i>Teszt</a>
     </nav>
     <nav class="subnav" aria-label="Alpontok">
       <div class="sn" data-sec="alapozas" style="--dot:#39c2a5"><a href="#talpnyomas"><span>1/A</span>Kisebb talpnyomás</a><a href="#alapsik"><span>1/B</span>Mélyebb alapsík</a><a href="#szim3d" class="x"><span>1/A–B</span>3D szimulátor</a><a href="#talajcsere"><span>1/C</span>Talajcsere</a></div>
       <div class="sn" data-sec="tomorites" style="--dot:#e5ae47"><a href="#t-mech" data-open="mech:m1"><span>2/A</span>Mélytömörítés</a><a href="#t-mech" data-open="mech:m2"><span>2/B</span>Dinamikus tömörítés</a><a href="#t-mech" data-open="mech:m3"><span>2/C</span>Kőtömzs</a><a href="#t-mech" data-open="mech:m4"><span>2/D</span>Kavicscölöp</a></div>
       <div class="sn" data-sec="szilarditas" style="--dot:#a28ce8"><a href="#injmod" data-open="inj:i1" data-inj="0"><span>3/A</span>Itatásos</a><a href="#injmod" data-open="inj:i1" data-inj="1"><span>3/B</span>Talajtömörítő</a><a href="#injmod" data-open="inj:i1" data-inj="2"><span>3/C</span>Kőzet hézagkitöltő</a><a href="#injmod" data-open="inj:i1" data-inj="3"><span>3/D</span>Repesztő/kompenzáló</a><a href="#injmod" data-open="inj:i1" data-inj="4"><span>3/E</span>Üregkitöltő</a><a href="#t-inj" data-open="inj:i2"><span>3/F</span>Tömegstabilizáció</a></div>
       <div class="sn" data-sec="tervezoi" style="--dot:#f07a5c"><a href="#eloterheles"><span>4/A</span>Előterhelés</a><a href="#szerkezet"><span>4/B</span>Szerkezeti megoldás</a><a href="#sorrend"><span>4/C</span>Építési sorrend</a><a href="#melyalap"><span>4/D</span>Mélyalapozás</a></div>
+      <div class="sn" data-sec="teszt" style="--dot:#6db2e2"><a href="#rendezo"><span>01</span>Rendező játék</a><a href="#igazhamis"><span>02</span>Igaz/hamis</a><a href="#fogalomtar"><span>03</span>Fogalomtár</a></div>
       <div class="sn sn-all" data-sec="" style="--dot:#6db2e2"><span class="snl">A négy módszercsoport:</span><a href="#alapozas" style="--dot:#39c2a5"><span>1</span>A–C</a><a href="#tomorites" style="--dot:#e5ae47"><span>2</span>A–D</a><a href="#szilarditas" style="--dot:#a28ce8"><span>3</span>A–F</a><a href="#tervezoi" style="--dot:#f07a5c"><span>4</span>A–D</a></div>
     </nav>
   </div>
@@ -825,12 +898,12 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
         <div class="stat"><b>8</b><span>valós BME-felvétel</span></div>
         <div class="stat"><b>2</b><span>animációs videó</span></div>
         <div class="stat"><b>20</b><span>interaktív ábra</span></div>
-        <div class="stat"><b>40</b><span>igaz/hamis állítás</span></div>
+        <div class="stat"><b>40</b><span>igaz/hamis állítás, 54 fogalom</span></div>
       </div>
       <div class="btns">
         <a class="btn pri" href="#attekintes">Kezdjük az áttekintéssel →</a>
         <a class="btn ghost" href="#videok">▶ Videók</a>
-        <a class="btn ghost" href="#igazhamis">Igaz/hamis teszt</a>
+        <a class="btn ghost" href="#teszt">Teszt és fogalomtár</a>
       </div>
     </div>
   </div>
@@ -888,7 +961,7 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
   </div>
 
   <div class="sub-h try" id="szim3d"><span class="lt">1/A–B</span><h3>Próbáld ki: 3D süllyedés-szimulátor</h3></div>
-  <p>Nagyobb alapfelület → kisebb talpnyomás. Mélyebb alapsík → jobb teherbíró réteg, több kiemelt föld. De vajon mindig csökken a süllyedés? <b>Forgasd a 3D modellt, húzd a csúszkákat</b>, és figyeld a feszültségburát, a határmélységet és a süllyedést!</p>
+  <p>Nagyobb alapfelület → kisebb talpnyomás. Mélyebb alapsík → jobb teherbíró réteg, több kiemelt föld. De vajon mindig csökken a süllyedés? <b>Forgasd a 3D modellt, húzd a csúszkákat</b>, és figyeld a feszültséghagymát, a határmélységet és a süllyedést!</p>
   <div class="sim simmain">
     <div class="lcol">
       <div class="view" id="simView">
@@ -1191,7 +1264,7 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
 <!-- ÖSSZEGZÉS -->
 <section class="chap c-sky" id="osszegzes"><div class="wrap">
   <div class="chhead"><div class="chnum">Σ</div><div><div class="kicker">Összegzés</div><h2>Melyik módszer mikor?</h2><p class="lead">Most, hogy minden módszert megismertél, próbáld ki: add meg a talajt, a talajvíz helyét és a gond mélységét, és nézd meg, mely eljárások jöhetnek szóba. Alatta a módszerek összefoglaló táblázata.</p></div></div>
-  <div class="sub-h"><span class="lt">★</span><h3>Módszerválasztó – melyik jöhet szóba?</h3></div>
+  <div class="sub-h" id="valaszto"><span class="lt">★</span><h3>Módszerválasztó – melyik jöhet szóba?</h3></div>
   <div class="sel" id="selector">
     <div class="panel"><div class="pb">
       <div class="q2"><h5>Milyen a problémás talaj?</h5><div class="seg" data-q="soil"><button data-v="szemcses">laza szemcsés</button><button data-v="kotott" class="on">puha kötött (agyag)</button><button data-v="szerves">tőzeg, szerves</button><button data-v="feltoltes">feltöltés</button></div></div>
@@ -1203,7 +1276,7 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
     </div></div>
     <div class="mlist" id="selList"></div>
   </div>
-  <div class="sub-h"><span class="lt">≡</span><h3>Összefoglaló táblázat</h3></div>
+  <div class="sub-h" id="tablazat"><span class="lt">≡</span><h3>Összefoglaló táblázat</h3></div>
   <div class="tscroll"><table class="t sumt">
     <thead><tr><th>Módszer</th><th>Alkalmas talaj</th><th>Mélység, jellemző adat</th><th>Korlát, megjegyzés</th></tr></thead>
     <tbody>
@@ -1240,11 +1313,22 @@ section.chap.grp{border-top:5px solid var(--c);background:linear-gradient(180deg
   </div>
 </div></section>
 
-<!-- IGAZ / HAMIS -->
-<section class="chap c-sky" id="igazhamis"><div class="wrap">
-  <div class="chhead"><div class="chnum">✓</div><div><div class="kicker">Záró teszt</div><h2>40 igaz vagy hamis állítás</h2><p class="lead">Döntsd el mindegyikről – a válasz után azonnal kapsz magyarázatot.</p></div></div>
-  <div class="tfbar"><div class="tfscore" id="tfScore"></div><button class="chip" id="tfReset">↺ Újrakezdés</button></div>
-  <div class="tfgrid" id="tfGrid"></div>
+<!-- TESZT ÉS FOGALOMTÁR -->
+<section class="chap c-sky" id="teszt"><div class="wrap">
+  <div class="chhead"><div class="chnum">✓</div><div><div class="kicker">Záró teszt · rendező játék · igaz/hamis · fogalomtár</div><h2>Teszt és fogalomtár</h2><p class="lead">Ellenőrizd, mennyi maradt meg a négy módszercsoportból! Előbb tizennégy döntésről mondd meg, hogy jó-e, aztán negyven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén a kereshető fogalomtár segít az ismétlésben.</p></div></div>
+  <div class="sub-h" id="rendezo"><span class="lt">01</span><h3>Jó döntés vagy hiba?</h3></div>
+  <p>Mindegyik helyzet szerepel valamelyik módszercsoportban. Húzd a kártyákat a megfelelő dobozba, vagy koppints egy kártyára, majd a dobozra.</p>
+  <div id="srt"></div>
+  <div class="sub-h" id="igazhamis"><span class="lt">02</span><h3>Negyven igaz vagy hamis állítás</h3></div>
+  <p>Az állítások a módszercsoportok sorrendjében követik egymást, az alapozás átalakításától a tervezői eszközökig. Válaszolj mindegyikre – az eredményed a ragadós sávban látszik.</p>
+  <div class="tfbox">
+    <div class="tfbar"><div class="tfscore" id="tfScore"></div><button class="chip" id="tfReset">↺ Újrakezdés</button></div>
+    <div class="tfgrid" id="tfGrid"></div>
+  </div>
+  <div class="sub-h" id="fogalomtar"><span class="lt">03</span><h3>Fogalmak A-tól Z-ig</h3></div>
+  <p>Az oldal 54 fogalma ábécérendben. Keress rá egy szóra, vagy szűrj módszercsoportra, és az „Ugrás a fejezethez” linkkel nézd meg a fogalom helyét az anyagban.</p>
+  <div id="gloss"></div>
+  <p class="gl-back"><a href="#top">↑ Vissza az elejére</a></p>
 </div></section>
 <section class="chap c-sky" id="tovabb"><div class="wrap">
   <div class="chhead"><div class="chnum">↗</div><div><div class="kicker">A sorozat többi része</div><h2>Az Alapozás tananyagai</h2><p class="lead">A káros süllyedések elleni védekezés az 5. állomás második része. A többi interaktív tananyag ugyanebben a rendszerben mutatja be az alapozás tervezésének lépéseit.</p></div></div>
@@ -1320,8 +1404,8 @@ window.U.seg = seg;
      (a korábbi scrollIntoView megállította a menüre kattintva induló görgetést) */
   const centerTab = (a) => { if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return; nav.scrollTo({ left: Math.max(0, a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2), behavior: 'smooth' }); };
   /* a horgonyok a ragadós fejléc alá érkeznek, a fejléc tényleges magasságával számolva */
-  const pad = () => { if (bar) document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 10) + 'px'; };
-  pad(); addEventListener('resize', pad); addEventListener('load', pad);
+  const pad = () => { if (bar) { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 10) + 'px'; document.documentElement.style.setProperty('--tbh', bar.offsetHeight + 'px'); } };
+  pad(); addEventListener('resize', pad); addEventListener('load', pad); if (bar && window.ResizeObserver) new ResizeObserver(pad).observe(bar);
   /* menükattintás: görgetés a fejezetre, a végén ellenőrzés – ha közben feljebb valami magasabb lett (képek, ábrák), utánaigazít */
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -2531,15 +2615,11 @@ const Q = {
 };
 const TFI = [
   { s: 'A védekezés módszerei egymással kombinálhatók.', t: true, e: 'Például talajcsere és kisebb talpnyomás együtt, vagy előterhelés függőleges drénekkel.' },
-  { s: 'A kavicscölöp függőleges drénként is működik.', t: true, e: 'A szemcsés oszlopok lerövidítik a pórusvíz útját, így gyorsul a konszolidáció.' },
-  { s: 'Az előterhelés ideje függőleges drénekkel rövidíthető.', t: true, e: 'A drének lerövidítik a víz útját, így a konszolidáció gyorsabban lezajlik.' },
-  { s: 'A dinamikus tömörítés meglévő épületek közvetlen közelében is gond nélkül alkalmazható.', t: false, e: 'Erős rezgéssel jár, ezért épületek mellett nem alkalmazható.' },
-  { s: 'A tömegstabilizációt a puha, állékonytalan terület közepéről indítják.', t: false, e: 'Állékony területről indul, és onnan halad előre.' },
   { s: 'A talpnyomás csökkentése mindig arányosan csökkenti a süllyedést.', t: false, e: 'A szélesebb alap nehezebb, és alatta mélyebbre jutnak a feszültségek – nő a határmélység.' },
   { s: 'Ha a puha agyag alatt homok van, a szélesebb alap a feszültség egy részét a homokra közvetíti.', t: true, e: 'Ez az A eset – itt a talpnyomás csökkentése hatásos.' },
   { s: 'Ha a homok alatt puha agyag van, a szélesítés akár növelheti is a süllyedést.', t: true, e: 'B eset: a lejjebb fekvő puha agyagréteg kap nagyobb feszültséget – „pont ellenkező hatást érünk el”.' },
   { s: 'A szélesebb alap alatt kisebb a határmélység.', t: false, e: 'Nagyobb: a hatás mélységét az alap szélessége szabja meg.' },
-  { s: '2–2,5 m-nél mélyebb sávalapot már nem gazdaságos készíteni.', t: true, e: 'Ilyenkor pilléralap gerendaráccsal vagy kútalapozás célszerű.' },
+  { s: 'Sávalapot gazdaságosan akár 4–5 m mélyre is le lehet vinni.', t: false, e: '2–2,5 m-nél mélyebb sávalap már nem gazdaságos – ilyenkor pilléralap gerendaráccsal vagy kútalapozás célszerű.' },
   { s: 'Az alapsík mélyítésével nő a takarás, így nő a talajtöréssel szembeni biztonság.', t: true, e: 'Ezért az alapszélesség is csökkenthető.' },
   { s: 'Ha a kiemelt talaj súlya nagyobb az építményénél, merev lemezalappal az építmény gyakorlatilag mozdulatlan lehet.', t: true, e: 'Az altalajra hárított hatékony feszültségek eredője „negatív” – ez a kompenzált alapozás elve.' },
   { s: 'Talajvíz alatt a cseretalaj jól tömöríthető.', t: false, e: 'A talajcsere általában csak talajvíz felett végezhető.' },
@@ -2551,22 +2631,26 @@ const TFI = [
   { s: 'A mélytömörítés kötött, agyagos talajokban a leghatékonyabb.', t: false, e: 'Laza szemcsés talajok, feltöltések tömörítésére való – kötött talajban kavicscölöp jöhet szóba.' },
   { s: 'A dinamikus tömörítésnél 6–30 t-s ejtősúlyt 10–30 m magasból ejtenek.', t: true, e: 'Az ejtősúly 6–30 t, az ejtési magasság 10–30 m; a hatás max. 6–8 m mélységig terjed.' },
   { s: 'A dinamikus tömörítés 20–30 m mélységig hatásos.', t: false, e: 'Max. 6–8 m mélységig hatásos.' },
+  { s: 'A dinamikus tömörítés meglévő épületek közvetlen közelében is gond nélkül alkalmazható.', t: false, e: 'Erős rezgéssel jár, ezért épületek mellett nem alkalmazható.' },
   { s: 'A dinamikus tömörítésnél a fázisok között pihentetést alkalmaznak.', t: true, e: 'A tervezett paraméterek között szerepel a pihentetés időtartama is.' },
   { s: 'A kőtömzs kötött és szerves talajok esetén hatékony.', t: true, e: 'A szemcsés anyagot a döngölőgép a nagyon puha altalajba „bedolgozza”.' },
   { s: 'A kavicscölöp a kőtömzsnél nagyobb átmérőjű.', t: false, e: 'Kisebb átmérőjű szemcsés anyagú oszlopok alakulnak ki.' },
+  { s: 'A kavicscölöp függőleges drénként is működik.', t: true, e: 'A szemcsés oszlopok lerövidítik a pórusvíz útját, így gyorsul a konszolidáció.' },
   { s: 'Cementbesajtolással a finom homok és az iszap is jól injektálható.', t: false, e: 'Csak 0,8–1 mm-nél durvább homok-kavics, illetve repedezett kötött talaj.' },
   { s: 'Cementbesajtolásnál a perforált csöveket 50–100 cm-enként helyezik el, 7–10 atm nyomással.', t: true, e: 'Ezeken át juttatják le a cementtejet vagy a cement+homok habarcsot, csőfelhúzás közben alulról felfelé.' },
   { s: 'Itatásos injektálásnál a talaj hézagtérfogata nem változik, csak a hézagok telnek ki.', t: true, e: 'A szemcsék helyben maradnak; az anyag kis nyomással, a szerkezet megbontása nélkül tölti ki a hézagokat.' },
-  { s: 'Talajtömörítő injektálással iszapos és agyagos talaj is javítható.', t: true, e: 'A sűrű habarcsgömbök nem hatolnak be a pórusokba, hanem kiszorítják és tömörítik a környező talajt – ezért finom szemcsés talajban is alkalmazható.' },
-  { s: 'A kétkomponensű injektálóanyag duzzad, és a talajjal kemény geokompozitot alkot.', t: true, e: 'Növeli a kohéziót és csökkenti a pórustérfogatot.' },
-  { s: 'Utólagos injektálásnál az épület mozgását lézeres méréssel figyelik.', t: true, e: 'A 7–10 bar-os besajtolás közben lézeres szintezővel követik az épület mozgását – emelkedésnél leállnak.' },
+  { s: 'A talajtömörítő injektálás habarcsa behatol a pórusokba, és kitölti a hézagokat.', t: false, e: 'A sűrű habarcsgömbök nem hatolnak be a pórusokba, hanem kiszorítják és tömörítik a környező talajt – ezért iszapos, agyagos talajban is alkalmazható.' },
+  { s: 'A kétkomponensű műgyanta-injektálás agyagban a leghatékonyabb.', t: false, e: 'Homokos, iszapos talajban hatásos, agyagban nem; duzzadva a talajjal kemény geokompozitot alkot – utólagos megerősítésre használják.' },
+  { s: 'A repesztő/kompenzáló injektálást leggyakrabban alagútépítésnél alkalmazzák.', t: true, e: 'Süllyedéskompenzálásra és épületek visszaemelésére: a nagy nyomással kierőszakolt repedésekben kialakuló anyaglemezek megemelik a talajt.' },
+  { s: 'A tömegstabilizációt a puha, állékonytalan terület közepéről indítják.', t: false, e: 'Állékony területről indul, és onnan halad előre.' },
   { s: 'A tömegstabilizáció keverőfeje egy lépésben kb. 1,2 m² felületet fog át.', t: true, e: 'Az 1,5 m széles, Ø 0,95 m-es keverőfej egy lépésben ~1,2 m²-t fog át.' },
-  { s: 'A tömegstabilizációval átlagosan 0,5–0,8 m³ talaj keverhető át percenként.', t: true, e: 'A mélysége rendszerint nem több, mint 5 m.' },
+  { s: 'A tömegstabilizáció mélysége rendszerint 10–15 m.', t: false, e: 'Rendszerint nem több, mint 5 m; átlagosan 0,5–0,8 m³ talaj keverhető át percenként.' },
   { s: 'A stabilizált felület azonnal eléri végleges teherbírását.', t: false, e: 'Nem rögtön – szükség esetén teherelosztó réteget (geotextília, georács, szemcsés anyag) készítenek.' },
   { s: 'Az előterheléssel a süllyedés egy részét az építés előtt „kikényszerítjük”.', t: true, e: 'Utána egy előzetesen komprimált réteg jóval kisebb fajlagos összenyomódásával kell számolni.' },
+  { s: 'Az előterhelés kivárási ideje függőleges drénekkel sem rövidíthető.', t: false, e: 'Rövidíthető: a drének lerövidítik a pórusvíz útját, így a konszolidáció gyorsabban lezajlik.' },
   { s: 'Az El Morónál a ballasztot egyszerre távolították el, mielőtt a felszerkezet építése elkezdődött.', t: false, e: 'Napról napra csökkentették, a beépített súllyal egyező mennyiségben – az összsúly közel állandó maradt.' },
-  { s: 'Süllyedésre gyanús területen lehetőleg statikailag határozatlan szerkezetet tervezzünk.', t: false, e: 'Határozottat – csuklós kapcsolatokkal a tartószerkezetben nem alakul ki többlet-igénybevétel; a kitöltő falazat azonban a torzulástól így is megrepedhet.' },
   { s: 'Hosszú, eltérően terhelt épületrészeket süllyedési hézaggal célszerű elválasztani.', t: true, e: 'A hődilatáció miatt eleve szükséges.' },
+  { s: 'Süllyedésre gyanús területen lehetőleg statikailag határozatlan szerkezetet tervezzünk.', t: false, e: 'Határozottat – csuklós kapcsolatokkal a tartószerkezetben nem alakul ki többlet-igénybevétel; a kitöltő falazat azonban a torzulástól így is megrepedhet.' },
   { s: 'Nagy süllyedésű építményeknél a közművek bekötését ovális nyílással, hajlékony vezetékkel és védőcsővel oldják meg.', t: true, e: 'Így a vezeték követheti a mozgást.' },
   { s: 'A süllyedésre érzékeny szerkezeti részeket lehetőleg minél korábban építjük meg.', t: false, e: 'Minél később.' },
   { s: 'A mélyalapozás sok esetben a legegyszerűbb, leggyorsabb és legolcsóbb megoldás.', t: true, e: 'Ha a síkalapozás mellett meg nem engedhető süllyedések adódnak.' },
@@ -2662,6 +2746,217 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   $$('[data-ytc]').forEach((el) => ytCard(el, el.dataset.ytc));
   $$('[data-ytm]').forEach((el) => ytMini(el, el.dataset.ytm));
+})();
+
+</script>
+<script>
+/* ===== Teszt és fogalomtár: rendező játék, fogalomtár ===== */
+(function teszt() {
+  const { $, $$, EN } = window.U;
+  // elem-készítő: h('div', { class: 'x', html: '…' }, gyerek, …)
+  const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'html') e.innerHTML = v; else if (v === true) e.setAttribute(k, ''); else e.setAttribute(k, v); } kids.forEach((c) => { if (c != null) e.append(c); }); return e; };
+
+  /* ---------- rendező játék: jó döntés vagy hiba? ---------- */
+  const SRT = [
+    { k: 'j', t: 'Szélesebb alap, ha a puha agyag alatt homok van', e: 'A eset: a szélesebb alap a feszültség egy részét a mélyebben fekvő, kevésbé összenyomódó homokra közvetíti (1/A).' },
+    { k: 'r', t: 'Szélesebb alap, ha a homok alatt puha agyag van', e: 'B eset: szélesítéskor a lejjebb fekvő puha agyag kap nagyobb feszültséget, a süllyedés akár nőhet is (1/A).' },
+    { k: 'j', t: 'Pinceszint, ha pár méterrel lejjebb jobb réteg van', e: 'Az alapsík jobb rétegre kerülhet, és a kiemelt föld tehermentesíti az altalajt – ez a kompenzált alapozás elve (1/B).' },
+    { k: 'r', t: 'Talajcsere talajvíz alatt', e: 'Talajvíz alatt a cseretalaj nem tömöríthető megfelelően – a talajcsere általában csak talajvíz felett végezhető (1/C).' },
+    { k: 'j', t: 'Mélytömörítés laza homokban, feltöltésben', e: 'A vibroflotáció laza szemcsés talajok, feltöltések tömörítésére való; kb. 10–12 % finomszem-tartalom fölött már nem hatékony (2/A).' },
+    { k: 'r', t: 'Dinamikus tömörítés egy meglévő épület mellett', e: 'A 6–30 t-s ejtősúly erős rezgést kelt – épületek közelében nem alkalmazható (2/B).' },
+    { k: 'j', t: 'Kőtömzs nagyon puha, szerves talajban', e: 'A bedöngölt szemcsés anyag tömöríti a puha altalajt, és Ø 2,0–3,5 m-es teherbíró tömzsök alakulnak ki (2/C).' },
+    { k: 'r', t: 'Cementbesajtolás finom homokba, iszapba', e: 'A cement szemcséi nem jutnak be a finom pórusokba: cementtel csak 0,8–1 mm-nél durvább talaj injektálható (3/A).' },
+    { k: 'j', t: 'Talajtömörítő injektálás iszapos, agyagos talajban', e: 'A sűrű habarcsgömbök kiszorítják és tömörítik a környező talajt, ezért finom szemcsés talajban is alkalmazható (3/B).' },
+    { k: 'r', t: 'Tömegstabilizáció a puha terület közepéről indítva', e: 'A stabilizálást mindig állékony területről kell kezdeni – a géplánc maga előtt haladva stabilizálja a talajt (3/F).' },
+    { k: 'j', t: 'Előterhelés függőleges drénekkel', e: 'A drének lerövidítik a pórusvíz útját: a konszolidáció, így a kivárási idő is rövidebb (4/A).' },
+    { k: 'r', t: 'Merev csomópontú keret kitöltő falazattal, süllyedésre gyanús területen', e: 'A merev kapcsolatokban többlet-igénybevétel ébred, és a rideg falazat is megreped – lehetőleg statikailag határozott szerkezet kell (4/B).' },
+    { k: 'j', t: 'Süllyedési hézag az eltérően terhelt épületrészek között', e: 'A hosszú, különbözőképpen terhelt részek így egymástól függetlenül süllyedhetnek (4/B).' },
+    { k: 'r', t: 'A süllyedésre érzékeny részek építése minél korábban', e: 'Fordítva: a süllyedésre érzékeny szerkezeti részeket lehetőleg minél később építjük meg (4/C).' },
+  ];
+  function initSorter() {
+    const host = $('#srt'); if (!host) return;
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const score = h('span', { class: 'srt-score' });
+    const bSol = h('button', { type: 'button', class: 'chip' }, 'Megoldás'), bRe = h('button', { type: 'button', class: 'chip' }, '↺ Újrakezdés');
+    const pool = h('div', { class: 'srt-pool', 'aria-label': 'Besorolásra váró helyzetek' });
+    const mkBin = (k, t, sub) => h('div', { class: 'srt-bin', role: 'button', tabindex: '0', 'data-k': k }, h('div', { class: 'srt-bin-h', html: `<b>${t}</b><small>${sub}</small>` }), h('div', { class: 'srt-bin-l' }));
+    const binJ = mkBin('j', 'Jó döntés', 'csökkenti a káros süllyedést'), binR = mkBin('r', 'Hiba', 'nem hat, vagy ront');
+    const fb = h('div', { class: 'srt-fb', 'aria-live': 'polite' });
+    host.classList.add('srt');
+    host.append(h('div', { class: 'srt-bar' }, score, h('span', { class: 'srt-sp' }), bSol, bRe), pool, h('div', { class: 'srt-bins' }, binJ, binR), fb);
+    const bins = [binJ, binR];
+    let st, sel = null;
+    const upd = () => { score.innerHTML = `Besorolva: <b>${st.done}/${SRT.length}</b> · elsőre jó: <b>${st.first}</b>`; };
+    const select = (i) => { sel = i; $$('.srt-chip', pool).forEach((c) => c.classList.toggle('sel', +c.dataset.i === i)); bins.forEach((b) => b.classList.toggle('armed', i !== null)); };
+    const binAt = (x, y) => bins.find((b) => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+    const place = (i, k, quiet) => {
+      const it = SRT[i], c = $(`.srt-chip[data-i="${i}"]`, host); if (!c || c.classList.contains('placed')) return;
+      if (it.k === k) {
+        if (!st.tried.has(i) && !quiet) st.first++;
+        st.done++; c.classList.remove('sel'); c.classList.add('placed');
+        $('.srt-bin-l', k === 'j' ? binJ : binR).append(c);
+        if (!quiet) { fb.dataset.s = 'ok'; fb.innerHTML = `<b>✓ ${it.t}</b>${it.e}`; }
+      } else {
+        st.tried.add(i); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+        fb.dataset.s = 'bad'; fb.innerHTML = `<b>✗ Nem egészen – ${it.t}</b>${it.e}`;
+      }
+      select(null); upd();
+      if (st.done === SRT.length && !quiet) { fb.dataset.s = 'done'; fb.innerHTML = `<b>Kész!</b>Mind a ${SRT.length} helyzetet besoroltad, ebből ${st.first} elsőre sikerült.`; }
+    };
+    const chip = (i) => {
+      const c = h('button', { type: 'button', class: 'srt-chip', 'data-i': i, html: SRT[i].t });
+      let drag = null;
+      c.addEventListener('pointerdown', (e) => { if (c.classList.contains('placed')) return; drag = { x: e.clientX, y: e.clientY, on: false }; try { c.setPointerCapture(e.pointerId); } catch (x) { /* */ } });
+      c.addEventListener('pointermove', (e) => {
+        if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; c.classList.add('drag'); select(null); }
+        if (drag.on) { c.style.transform = `translate(${dx}px, ${dy}px)`; const b = binAt(e.clientX, e.clientY); bins.forEach((x) => x.classList.toggle('hover', x === b)); }
+      });
+      c.addEventListener('pointerup', (e) => {
+        if (!drag) return; const was = drag.on; drag = null; c.classList.remove('drag'); c.style.transform = ''; bins.forEach((x) => x.classList.remove('hover'));
+        if (c.classList.contains('placed')) return;
+        if (was) { const b = binAt(e.clientX, e.clientY); if (b) place(i, b.dataset.k); } else select(sel === i ? null : i);
+      });
+      c.addEventListener('pointercancel', () => { drag = null; c.classList.remove('drag'); c.style.transform = ''; });
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!c.classList.contains('placed')) select(sel === i ? null : i); } });
+      return c;
+    };
+    bins.forEach((b) => {
+      const go = () => { if (sel !== null) place(sel, b.dataset.k); };
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    const reset = () => {
+      st = { first: 0, done: 0, tried: new Set() }; sel = null;
+      pool.innerHTML = ''; bins.forEach((b) => { $('.srt-bin-l', b).innerHTML = ''; b.classList.remove('armed'); });
+      shuffle(SRT.map((x, i) => i)).forEach((i) => pool.append(chip(i)));
+      fb.dataset.s = ''; fb.innerHTML = '<b>Kezdd el!</b>Húzd a kártyákat a megfelelő dobozba – vagy koppints egy kártyára, majd a dobozra.';
+      upd();
+    };
+    bRe.addEventListener('click', reset);
+    bSol.addEventListener('click', () => { SRT.forEach((it, i) => place(i, it.k, true)); fb.dataset.s = 'done'; fb.innerHTML = '<b>Megoldás</b>Minden helyzet a helyére került. Az Újrakezdés gombbal újra próbálhatod.'; });
+    reset();
+  }
+
+  /* ---------- fogalomtár ---------- */
+  const TOPICS = [
+    { k: '0', t: 'Alapok', c: 'sky' },
+    { k: '1', t: 'Alapozás átalakítása', c: 'teal' },
+    { k: '2', t: 'Mechanikai tömörítés', c: 'amber' },
+    { k: '3', t: 'Injektálás, szilárdítás', c: 'violet' },
+    { k: '4', t: 'Tervezői eszközök', c: 'coral' },
+  ];
+  // go: a cél azonosítója; open: a megnyitandó fül (csoport:fül); inj: az injektálási módszer sorszáma
+  const GL = [
+    // alapok
+    { k: '0', t: 'Talajszilárdítás', go: 'tomorites', d: 'Az alap alatti, a süllyedés szempontjából veszélyes talajok tulajdonságainak mesterséges javítása – idegen anyag bejuttatásával és/vagy a talaj tömörítésével.' },
+    { k: '0', t: 'Határmélység', go: 'talpnyomas', d: 'Az a mélység, ameddig a többletfeszültség okozta összenyomódást figyelembe vesszük: a hazai gyakorlatban ahol Δσ<sub>z</sub> = σ<sub>g</sub>/5. A szélesebb alap alatt mélyebbre ér.' },
+    { k: '0', t: 'Többletfeszültség – p<sub>0</sub>', go: 'talpnyomas', d: 'A talpfeszültség és az alapsíkon működő geosztatikus feszültség különbsége: p<sub>0</sub> = σ<sub>talp</sub> − σ<sub>g</sub>. Ez okozza az összenyomódást – a földkiemelés ezért csökkenti.' },
+    { k: '0', t: 'Kany-féle feszültségszámítás', go: 'talpnyomas', d: 'A sávalap alatti függőleges többletfeszültség a karakterisztikus pont alatti szorzókkal: Δσ<sub>z</sub> = p<sub>0</sub> · k(z/B). Az oldal ábrái ezzel számolnak.' },
+    { k: '0', t: 'Feszültséghagyma', go: 'szim3d', d: 'Az azonos többletfeszültségű pontokat összekötő, hagyma alakú felület az alap alatt. A 3D szimulátorban kapcsolható; a szélesebb alap alatt mélyebbre nyúlik.' },
+    { k: '0', t: 'Ödométeres modulus – E<sub>oed</sub>', go: 'szim3d', d: 'A talaj összenyomódási modulusa oldalirányú alakváltozás nélkül; a rétegenkénti összegzés: s = Σ Δσ<sub>z</sub> · Δh / E<sub>oed</sub>.' },
+    { k: '0', t: 'Süllyedéskülönbség', go: 'attekintes', d: 'Két alappont süllyedésének különbsége – ez torzítja a szerkezetet és repeszti a falakat. Hogy mennyi tűrhető el, azt a Síkalapok süllyedésszámítása tananyag mutatja be.' },
+    // 1. alapozás átalakítása
+    { k: '1', t: 'Kisebb talpnyomás', go: 'talpnyomas', d: 'Nagyobb alapfelület, kisebb talpfeszültség. A süllyedés mégsem csökken arányosan: az alaptest nehezebb, és alatta mélyebbre jut a feszültség – nő a határmélység.' },
+    { k: '1', t: 'A és B eset', go: 'talpnyomas', d: 'A eset: puha agyag felül, homok alul – a szélesítés hatásos. B eset: homok felül, puha agyag alul – a szélesebb alap alatt az agyag kap nagyobb feszültséget, a süllyedés akár nőhet is.' },
+    { k: '1', t: 'Mélyebb alapsík', go: 'alapsik', d: 'Akkor jön szóba, ha pár méteren belül kevésbé összenyomódó, jobb teherbíró réteg van. Nő a takarás és a talajtöréssel szembeni biztonság, az alapszélesség csökkenthető.' },
+    { k: '1', t: 'Takarás', go: 'alapsik', d: 'Az alap melletti talaj vastagsága az alapsík fölött. Mélyebb alapsíknál nagyobb, így nő a talajtöréssel szembeni biztonság.' },
+    { k: '1', t: 'Pilléralap gerendaráccsal', go: 'alapsik', d: '2–2,5 m-nél mélyebb sávalap már nem gazdaságos: ilyenkor pilléralapozás (vagy kútalapozás) készül, amelyet felül gerendarács köt össze.' },
+    { k: '1', t: 'Pince kettős hatása', go: 'alapsik', d: 'Az alapsík mélyebben fekvő teherbíró rétegre kerülhet, és a kiemelt földtömeg súlya tehermentesíti az altalajt.' },
+    { k: '1', t: 'Kompenzált alapozás', go: 'alapsik', d: 'Annyi talajt emelnek ki, amennyinek a súlyát az építmény visszapótolja. Ha a kiemelt talaj a nehezebb, kellően merev vb. lemezalappal az építmény gyakorlatilag mozdulatlan.' },
+    { k: '1', t: 'Ráfordítás-index', go: 'szim3d', d: 'A 3D szimulátorban a beton és a földmunka összevetése a kiinduló tervvel (= 100): megmutatja, mennyibe kerül a kisebb süllyedés.' },
+    { k: '1', t: 'Talajcsere', go: 'talajcsere', d: 'Az alapsík alatti, erősen összenyomódó talaj cseréje homokos kavicsra, zúzottkőre vagy törtbetonra, legfeljebb 30 cm-es rétegekben tömörítve, talajvíz felett; szokásos vastagsága 50–80 cm.' },
+    { k: '1', t: 'Teherterjedési szög – ϑ', go: 'tcssim', d: 'A csererétegben a teher ϑ szögben terjed szét, és a réteg alján B + 2·v·tg ϑ szélességen oszlik el – ezért a gödör oldalanként v·tg ϑ-val szélesebb az alapnál.' },
+    { k: '1', t: 'Ellenőrzés a csereréteg alján', go: 'talajcsere', d: 'A talajtöréssel szembeni biztonságot a csererétegen és a csereréteg alsó síkja alatti talajon is igazolni kell: σ<sub>2</sub> = P/(B + 2·v·tg ϑ) + γ<sub>1</sub>·v.' },
+    { k: '1', t: 'Geotextília, georács', go: 'talajcsere', d: 'Elválasztó és erősítő műanyag réteg: talajcserénél a csereréteg alatt, tömegstabilizációnál a teherelosztó rétegben lehet rá szükség.' },
+    // 2. mechanikai tömörítés
+    { k: '2', t: 'Mélytömörítés (vibroflotáció)', go: 't-mech', open: 'mech:m1', d: 'A 25–40 cm átmérőjű mélyvibrátor öblítéssel hatol le, majd felhúzás közben kaviccsal töltve tömöríti a talajt. Laza szemcsés talajhoz, feltöltéshez (finomszem-tartalom kb. 10–12 % alatt).' },
+    { k: '2', t: 'Mélyvibrátor', go: 't-mech', open: 'mech:m1', d: 'Daruval függesztett rezgéskeltő cső, amely önsúlyánál fogva hatol le a javítandó zóna aljáig; a vibroflotációnál vízbesajtolás (öblítés) segíti.' },
+    { k: '2', t: 'Dinamikus tömörítés', go: 't-mech', open: 'mech:m2', d: '6–30 t-s ejtősúly ejtegetése 10–30 m magasból; legfeljebb 6–8 m mélységig hatásos, laza szemcsés összletben és feltöltésben, nagy felületen. Erős rezgés – épületek mellett nem.' },
+    { k: '2', t: 'Ménard–Mayne-becslés', go: 't-mech', open: 'mech:m2', d: 'A dinamikus tömörítés hatásmélysége: d ≈ n·√(W·H) (W tonnában, H méterben), n ≈ 0,5 a legtöbb talajra. Becslés – a tényleges mélységet próbatömörítés igazolja.' },
+    { k: '2', t: 'Pihentetés', go: 't-mech', open: 'mech:m2', d: 'A dinamikus tömörítés fázisai közötti várakozás. Időtartama a tervezett paraméterek része, az ejtősúly, az ejtési magasság, a raszter és az ejtésszám mellett.' },
+    { k: '2', t: 'Kőtömzs', go: 't-mech', open: 'mech:m3', d: 'Ejtegetés közben a súly alá szemcsés anyagot adagolnak, amelyet a döngölőgép a nagyon puha altalajba dolgoz: tömörít, és Ø 2,0–3,5 m-es teherbíró tömzsök alakulnak ki.' },
+    { k: '2', t: 'Kavicscölöp (vibrált kőoszlop)', go: 't-mech', open: 'mech:m4', d: 'A kőtömzshöz hasonló, de kisebb átmérőjű (Ø ≈ 0,6–1,0 m) szemcsés oszlopok; csendes, kis vibrációjú eljárás, és függőleges drénként is hat.' },
+    { k: '2', t: 'Zsilipes mélyvibrátor', go: 't-mech', open: 'mech:m4', d: 'Alsó adagolású vibrátor: a talajt oldalra kiszorítja, a kavicsot a csúcsán juttatja ki; a behatolást hidraulikus nyomás és sűrített levegő is segíti.' },
+    // 3. injektálás, szilárdítás
+    { k: '3', t: 'Injektálás', go: 't-inj', open: 'inj:i1', d: 'Kötőanyag bejuttatása a talaj vagy a kőzet pórusaiba, repedéseibe, üregeibe fúrt vagy vert csöveken át. A hézagtérfogat csökkenésével javul a szilárdság és az alakváltozási viselkedés.' },
+    { k: '3', t: 'Furatkészítés', go: 't-inj', open: 'inj:i1', d: 'Az injektálás első lépése: béléscsöves ütvefúrás, kanalas vagy vésős fúrás, rotary fúrás, fúrócsövek leverése vagy levibrálása.' },
+    { k: '3', t: 'Itatásos injektálás', go: 'injmod', open: 'inj:i1', inj: '0', d: 'Kis nyomással, kis viszkozitású anyaggal tölti ki a hézagokat; a talaj szerkezete és hézagtérfogata nem változik. Szemcsés talajban, durva iszapban.' },
+    { k: '3', t: 'Cementbesajtolás', go: 'tablazat', d: 'Cementtej vagy cement + homok habarcs perforált csöveken át (50–100 cm-enként, 7–10 atm), alulról felfelé. Cementtel csak 0,8–1 mm-nél durvább talaj injektálható.' },
+    { k: '3', t: 'Talajtömörítő injektálás', go: 'injmod', open: 'inj:i1', inj: '1', d: 'Sűrű habarcsból szakaszosan, nagyobb nyomáson gömböket képeznek, amelyek kiszorítják és tömörítik a környező talajt; iszapban és agyagban is alkalmazható.' },
+    { k: '3', t: 'Kőzet hézagkitöltő injektálás', go: 'injmod', open: 'inj:i1', inj: '2', d: 'A repedezett kőzet repedéshálózatának kitöltése itatásos jelleggel, cementalapú anyaggal: sziklarézsűnél, alagútnál, alap alatti kőzetben, vízzárásra.' },
+    { k: '3', t: 'Repesztő/kompenzáló injektálás', go: 'injmod', open: 'inj:i1', inj: '3', d: 'Nagy nyomással, gyorsan kötő anyaggal megrepesztik a talajt, a kialakuló anyaglemezek megemelik. Leggyakrabban alagútépítésnél, süllyedéskompenzálásra, visszaemelésre.' },
+    { k: '3', t: 'Üregkitöltő injektálás', go: 'injmod', open: 'inj:i1', inj: '4', d: 'Meglévő üreg – pince, bányajárat, akna – kitöltése gravitációsan vagy kis nyomással, javított cementhabarccsal, duzzadó poliuretán habbal kiegészítve.' },
+    { k: '3', t: 'Kétkomponensű műgyanta', go: 'tablazat', d: 'Duzzadó injektálóanyag, amely a talajjal kemény geokompozitot alkot. Homokos, iszapos talajban hatásos, agyagban nem; utólagos megerősítésre használják.' },
+    { k: '3', t: 'Tömegstabilizáció', go: 't-inj', open: 'inj:i2', d: 'A talaj helyben átkeverése kötőanyaggal (mész, cement, gipsz, kohósalak) kotróra szerelt keverőfejjel. Tőzegben, puha agyagban, rendszerint legfeljebb 5 m mélyig; mindig állékony területről indul.' },
+    { k: '3', t: 'Mélykeverés', go: 't-inj', open: 'inj:i2', d: 'A talaj helyben, kötőanyaggal való keverése. Típusai: az oszlopszerű és a részszerinti keverés, valamint a tömegstabilizáció.' },
+    { k: '3', t: 'Keverőfej', go: 't-inj', open: 'inj:i2', d: 'A tömegstabilizáció 1,5 m széles, Ø 0,95 m-es forgó feje a keverőszár alján: egy lépésben ≈ 1,2 m²-t fog át, percenként 0,5–0,8 m³ talajt kever át.' },
+    { k: '3', t: 'Teherelosztó réteg', go: 't-inj', open: 'inj:i2', d: 'A stabilizált felület nem rögtön éri el végleges teherbírását: szükség esetén geotextíliából, georácsból és szemcsés anyagból teherelosztó réteg készül rá.' },
+    // 4. tervezői eszközök
+    { k: '4', t: 'Előterhelés', go: 'eloterheles', d: 'Előzetesen felhordott terheléssel kikényszerítik az altalaj összenyomódásának legalább egy részét; utána a réteg előterheltként viselkedik, a végleges teher alatt jóval kisebb az összenyomódás.' },
+    { k: '4', t: 'Függőleges drén', go: 'eloterheles', d: 'A talajba épített szivárgó elem, amely lerövidíti a pórusvíz útját – így gyorsabb a konszolidáció, rövidebb az előterhelés kivárási ideje. A kavicscölöp is így hat.' },
+    { k: '4', t: 'Konszolidáció', go: 'plsim', d: 'A telített agyag időben lezajló összenyomódása a pórusvíz kiszivárgásával. A szimulátor lefutása: U(t) = 1 − e<sup>−t/5</sup>, t hónapban.' },
+    { k: '4', t: 'Kivárási idő – t<sub>p</sub>', go: 'plsim', d: 'Ameddig az előterhelés a területen marad. Utána a terhet eltávolítják, és csak ezután kerül rá az épület.' },
+    { k: '4', t: 'Ballaszt', go: 'eloterheles', d: 'Ideiglenes teher a merev alapszerkezeten. Az El Morónál az épületsúlyig rakták (kavics helyett betontömbök), majd napról napra annyit vettek el, amennyi súly beépült.' },
+    { k: '4', t: 'El Moro (Lotería Nacional)', go: 'eloterheles', d: 'José A. Cuevas mexikóvárosi épülete az 1930-as évekből: kompenzált alapozás és ballaszt. A kiemelés után a gödörfenék legfeljebb 127 cm-t emelkedett.' },
+    { k: '4', t: 'Statikailag határozott szerkezet', go: 'szerkezet', d: 'Csuklós kapcsolatokkal a pillérek, gerendák, födémek el tudnak fordulni, így süllyedéskülönbségnél sem ébred többlet-igénybevétel. Süllyedésre gyanús területen ez a cél.' },
+    { k: '4', t: 'Merev vagy hajlékony szerkezet', go: 'szerkezet', d: 'A szerkezet vagy olyan merev, hogy a süllyedéskülönbségből adódó feszültségeket károsodás nélkül elbírja, vagy olyan hajlékony, hogy az alakváltozásokat károsodás nélkül követi.' },
+    { k: '4', t: 'Kitöltő falazat', go: 'szerkezet', d: 'A keretbe épített merev, rideg fal: a keret nyílásának torzulását nem tudja követni, ezért megreped. A csuklós kialakítás ott igazán előnyös, ahol nincs ilyen fal.' },
+    { k: '4', t: 'Süllyedési hézag', go: 'tablazat', d: 'Szerkezeti elválasztás a hosszú, különbözőképpen terhelt épületrészek között, hogy egymástól függetlenül süllyedhessenek; a hődilatáció miatt eleve szükséges.' },
+    { k: '4', t: 'Hajlékony közműbekötés', go: 'szerkezet', d: 'Nagy süllyedésű építménynél ovális falnyílás, hajlékony vezeték és védőcső – így a vezeték követheti a mozgást.' },
+    { k: '4', t: 'Építési sorrend', go: 'sorrend', d: 'A süllyedésre érzékeny szerkezeti részeket minél később építjük meg. Telített agyagon a pórusvíznyomás-növekedés az ütem lassítását diktálja.' },
+    { k: '4', t: 'Ütemezett teherfelhordás', go: 'sorrend', d: 'Silóknál, folyadéktároló tartályoknál a teher felhordása szabályozható; hídfőknél a süllyedést a háttöltés építési ideje befolyásolja.' },
+    { k: '4', t: 'Mélyalapozás', go: 'melyalap', d: 'Cölöp, résfal: ha síkalapozással meg nem engedhető süllyedések adódnának, sok esetben ez a legegyszerűbb, leggyorsabb és legolcsóbb megoldás.' },
+  ];
+  function initGloss() {
+    const box = $('#gloss'); if (!box) return;
+    const norm = (x) => x.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const top = (k) => TOPICS.find((x) => x.k === k);
+    const bar = h('div', { class: 'gl-bar' });
+    const inp = h('input', { class: 'gl-in', type: 'search', placeholder: 'Keresés a fogalmak között… (pl. drén, injektálás, határmélység)', 'aria-label': 'Keresés a fogalomtárban' });
+    const cnt = h('span', { class: 'gl-cnt' });
+    bar.append(inp, cnt);
+    const chips = h('div', { class: 'gl-chips', role: 'group', 'aria-label': 'Szűrés módszercsoportra' });
+    const dl = h('dl', { class: 'gl-list' });
+    let topic = 'all';
+    const chip = (k, t, col) => { const b = h('button', { type: 'button', class: k === topic ? 'on' : null, style: col ? `--gc:var(--${col})` : null }, t); b.addEventListener('click', () => { topic = k; $$('button', chips).forEach((x) => x.classList.toggle('on', x === b)); render(); }); chips.append(b); };
+    chip('all', 'Mind'); TOPICS.forEach((x) => chip(x.k, x.t, x.c));
+    // angolul a névelő (the) nem számít a sorrendben
+    const items = GL.map((g) => ({ g, key: norm(g.t).replace(/^the\s+/, '') })).sort((a, b) => a.key.localeCompare(b.key, EN ? 'en' : 'hu')).map(({ g }) => {
+      const tp = top(g.k);
+      const d = h('div', { class: 'gl-i', style: `--gc:var(--${tp.c})` },
+        h('span', { class: 'gl-tp' }, tp.t), h('dt', { html: g.t }),
+        h('dd', {}, h('p', { html: g.d }), h('a', { href: '#' + g.go, 'data-open': g.open || null, 'data-inj': g.inj != null ? g.inj : null }, 'Ugrás a fejezethez →')));
+      return { d, k: g.k, s: norm(g.t + ' ' + g.d) };
+    });
+    const none = h('p', { class: 'gl-none', hidden: true }, 'Nincs találat – próbálj rövidebb szórészletet.');
+    items.forEach((x) => dl.append(x.d)); dl.append(none);
+    const render = () => {
+      const q = norm(inp.value.trim()); let n = 0;
+      items.forEach((x) => { const on = (topic === 'all' || x.k === topic) && (!q || x.s.includes(q)); if (x.d.hidden === on) x.d.hidden = !on; if (on) n++; });
+      const txt = `${n} / ${GL.length} fogalom`; if (cnt.textContent !== txt) cnt.textContent = txt;
+      if (none.hidden !== !!n) none.hidden = !!n;
+    };
+    inp.addEventListener('input', render);
+    render();
+    box.append(bar, chips, dl);
+  }
+
+  /* ---------- más oldalról horgonnyal érkezve: a cél a ragadós fejléc alá kerüljön, akkor is, ha a később felépülő tartalom elmozdítja
+     (a fülekre mutató horgonyokat – #kavicscolop … – az app.js kezeli; frissítéskor a keep-pos dönt) ---------- */
+  const arrive = () => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id || id === 'top') return;
+    const el = document.getElementById(id); if (!el || !el.closest('main')) return;
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if ((nav && nav.type === 'reload') || (window.__keepPos && window.__keepPos.restoring)) return;
+    const bar = $('.topbar'); const go = () => scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 10), behavior: 'instant' });
+    const tms = [], EVS = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    const stop = () => { tms.forEach(clearTimeout); EVS.forEach((e) => removeEventListener(e, stop, true)); };
+    go(); [250, 700, 1400, 2200, 3300].forEach((ms) => tms.push(setTimeout(go, ms))); tms.push(setTimeout(stop, 3400));
+    EVS.forEach((e) => addEventListener(e, stop, { capture: true, passive: true }));
+  };
+
+  addEventListener('DOMContentLoaded', () => { initSorter(); initGloss(); requestAnimationFrame(arrive); });
 })();
 
 </script>

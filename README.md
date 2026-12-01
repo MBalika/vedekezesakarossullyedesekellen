@@ -10,7 +10,7 @@ Interaktív tananyag a BME Építőmérnöki Kar *Alapozás* tárgyához – a *
 - 2 animációs videó (`video/tj1.html` talajcsere, `video/tj7.html` előterhelés – önálló HTML-lejátszók)
 - 8 valós felvétel a BME Építőmérnöki Kar YouTube-csatornájáról „Nézd meg élőben is!” kártyákon (talajjavítások áttekintése, vibroflotáció, döngölés/kőtömzs, vibrált kőoszlop, injektálás, mélykeverés/tömegstabilizáció, jet-grouting, cölöpalapozások); lejátszás youtube-nocookie beágyazással
 - formázás: sorkizárás, magyar elválasztás (Hyphenopoly, `vendor/hyphenopoly/`), nem törő egységek (`src/guard.js`)
-- fejezetenkénti kvízek és 40 igaz/hamis állítás
+- fejezetenkénti kvízek; a végén „Teszt és fogalomtár”: rendező játék (jó döntés vagy hiba?), 40 igaz/hamis állítás (20/20), 54 fogalmas, kereshető fogalomtár ugrással a fogalom helyére (`src/teszt.js`)
 
 ## Felépítés
 - `src/` – források: `index.src.html`, `style.css`, `app.js`, `widgets1.js`, `widgets2.js`, `data.js`, `yt.js` (BME-videókártyák), `guard.js` (formázás-őr), `sim3d.js`

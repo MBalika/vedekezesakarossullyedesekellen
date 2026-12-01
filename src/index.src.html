@@ -16,13 +16,14 @@
       <a class="grp" href="#tervezoi" style="--dot:#f07a5c"><b>4</b>Tervezői eszközök</a>
       <a href="#osszegzes" style="--dot:#6db2e2"><i></i>Összegzés</a>
       <a href="#videok" style="--dot:#6db2e2"><i></i>Videótár</a>
-      <a href="#igazhamis" style="--dot:#6db2e2"><i></i>Igaz/hamis</a>
+      <a href="#teszt" style="--dot:#6db2e2"><i></i>Teszt</a>
     </nav>
     <nav class="subnav" aria-label="Alpontok">
       <div class="sn" data-sec="alapozas" style="--dot:#39c2a5"><a href="#talpnyomas"><span>1/A</span>Kisebb talpnyomás</a><a href="#alapsik"><span>1/B</span>Mélyebb alapsík</a><a href="#szim3d" class="x"><span>1/A–B</span>3D szimulátor</a><a href="#talajcsere"><span>1/C</span>Talajcsere</a></div>
       <div class="sn" data-sec="tomorites" style="--dot:#e5ae47"><a href="#t-mech" data-open="mech:m1"><span>2/A</span>Mélytömörítés</a><a href="#t-mech" data-open="mech:m2"><span>2/B</span>Dinamikus tömörítés</a><a href="#t-mech" data-open="mech:m3"><span>2/C</span>Kőtömzs</a><a href="#t-mech" data-open="mech:m4"><span>2/D</span>Kavicscölöp</a></div>
       <div class="sn" data-sec="szilarditas" style="--dot:#a28ce8"><a href="#injmod" data-open="inj:i1" data-inj="0"><span>3/A</span>Itatásos</a><a href="#injmod" data-open="inj:i1" data-inj="1"><span>3/B</span>Talajtömörítő</a><a href="#injmod" data-open="inj:i1" data-inj="2"><span>3/C</span>Kőzet hézagkitöltő</a><a href="#injmod" data-open="inj:i1" data-inj="3"><span>3/D</span>Repesztő/kompenzáló</a><a href="#injmod" data-open="inj:i1" data-inj="4"><span>3/E</span>Üregkitöltő</a><a href="#t-inj" data-open="inj:i2"><span>3/F</span>Tömegstabilizáció</a></div>
       <div class="sn" data-sec="tervezoi" style="--dot:#f07a5c"><a href="#eloterheles"><span>4/A</span>Előterhelés</a><a href="#szerkezet"><span>4/B</span>Szerkezeti megoldás</a><a href="#sorrend"><span>4/C</span>Építési sorrend</a><a href="#melyalap"><span>4/D</span>Mélyalapozás</a></div>
+      <div class="sn" data-sec="teszt" style="--dot:#6db2e2"><a href="#rendezo"><span>01</span>Rendező játék</a><a href="#igazhamis"><span>02</span>Igaz/hamis</a><a href="#fogalomtar"><span>03</span>Fogalomtár</a></div>
       <div class="sn sn-all" data-sec="" style="--dot:#6db2e2"><span class="snl">A négy módszercsoport:</span><a href="#alapozas" style="--dot:#39c2a5"><span>1</span>A–C</a><a href="#tomorites" style="--dot:#e5ae47"><span>2</span>A–D</a><a href="#szilarditas" style="--dot:#a28ce8"><span>3</span>A–F</a><a href="#tervezoi" style="--dot:#f07a5c"><span>4</span>A–D</a></div>
     </nav>
   </div>
@@ -41,12 +42,12 @@
         <div class="stat"><b>8</b><span>valós BME-felvétel</span></div>
         <div class="stat"><b>2</b><span>animációs videó</span></div>
         <div class="stat"><b>20</b><span>interaktív ábra</span></div>
-        <div class="stat"><b>40</b><span>igaz/hamis állítás</span></div>
+        <div class="stat"><b>40</b><span>igaz/hamis állítás, 54 fogalom</span></div>
       </div>
       <div class="btns">
         <a class="btn pri" href="#attekintes">Kezdjük az áttekintéssel →</a>
         <a class="btn ghost" href="#videok">▶ Videók</a>
-        <a class="btn ghost" href="#igazhamis">Igaz/hamis teszt</a>
+        <a class="btn ghost" href="#teszt">Teszt és fogalomtár</a>
       </div>
     </div>
   </div>
@@ -104,7 +105,7 @@
   </div>
 
   <div class="sub-h try" id="szim3d"><span class="lt">1/A–B</span><h3>Próbáld ki: 3D süllyedés-szimulátor</h3></div>
-  <p>Nagyobb alapfelület → kisebb talpnyomás. Mélyebb alapsík → jobb teherbíró réteg, több kiemelt föld. De vajon mindig csökken a süllyedés? <b>Forgasd a 3D modellt, húzd a csúszkákat</b>, és figyeld a feszültségburát, a határmélységet és a süllyedést!</p>
+  <p>Nagyobb alapfelület → kisebb talpnyomás. Mélyebb alapsík → jobb teherbíró réteg, több kiemelt föld. De vajon mindig csökken a süllyedés? <b>Forgasd a 3D modellt, húzd a csúszkákat</b>, és figyeld a feszültséghagymát, a határmélységet és a süllyedést!</p>
   <div class="sim simmain">
     <div class="lcol">
       <div class="view" id="simView">
@@ -407,7 +408,7 @@
 <!-- ÖSSZEGZÉS -->
 <section class="chap c-sky" id="osszegzes"><div class="wrap">
   <div class="chhead"><div class="chnum">Σ</div><div><div class="kicker">Összegzés</div><h2>Melyik módszer mikor?</h2><p class="lead">Most, hogy minden módszert megismertél, próbáld ki: add meg a talajt, a talajvíz helyét és a gond mélységét, és nézd meg, mely eljárások jöhetnek szóba. Alatta a módszerek összefoglaló táblázata.</p></div></div>
-  <div class="sub-h"><span class="lt">★</span><h3>Módszerválasztó – melyik jöhet szóba?</h3></div>
+  <div class="sub-h" id="valaszto"><span class="lt">★</span><h3>Módszerválasztó – melyik jöhet szóba?</h3></div>
   <div class="sel" id="selector">
     <div class="panel"><div class="pb">
       <div class="q2"><h5>Milyen a problémás talaj?</h5><div class="seg" data-q="soil"><button data-v="szemcses">laza szemcsés</button><button data-v="kotott" class="on">puha kötött (agyag)</button><button data-v="szerves">tőzeg, szerves</button><button data-v="feltoltes">feltöltés</button></div></div>
@@ -419,7 +420,7 @@
     </div></div>
     <div class="mlist" id="selList"></div>
   </div>
-  <div class="sub-h"><span class="lt">≡</span><h3>Összefoglaló táblázat</h3></div>
+  <div class="sub-h" id="tablazat"><span class="lt">≡</span><h3>Összefoglaló táblázat</h3></div>
   <div class="tscroll"><table class="t sumt">
     <thead><tr><th>Módszer</th><th>Alkalmas talaj</th><th>Mélység, jellemző adat</th><th>Korlát, megjegyzés</th></tr></thead>
     <tbody>
@@ -456,11 +457,22 @@
   </div>
 </div></section>
 
-<!-- IGAZ / HAMIS -->
-<section class="chap c-sky" id="igazhamis"><div class="wrap">
-  <div class="chhead"><div class="chnum">✓</div><div><div class="kicker">Záró teszt</div><h2>40 igaz vagy hamis állítás</h2><p class="lead">Döntsd el mindegyikről – a válasz után azonnal kapsz magyarázatot.</p></div></div>
-  <div class="tfbar"><div class="tfscore" id="tfScore"></div><button class="chip" id="tfReset">↺ Újrakezdés</button></div>
-  <div class="tfgrid" id="tfGrid"></div>
+<!-- TESZT ÉS FOGALOMTÁR -->
+<section class="chap c-sky" id="teszt"><div class="wrap">
+  <div class="chhead"><div class="chnum">✓</div><div><div class="kicker">Záró teszt · rendező játék · igaz/hamis · fogalomtár</div><h2>Teszt és fogalomtár</h2><p class="lead">Ellenőrizd, mennyi maradt meg a négy módszercsoportból! Előbb tizennégy döntésről mondd meg, hogy jó-e, aztán negyven állításról, hogy igaz-e – minden válasz után rövid magyarázatot kapsz. A végén a kereshető fogalomtár segít az ismétlésben.</p></div></div>
+  <div class="sub-h" id="rendezo"><span class="lt">01</span><h3>Jó döntés vagy hiba?</h3></div>
+  <p>Mindegyik helyzet szerepel valamelyik módszercsoportban. Húzd a kártyákat a megfelelő dobozba, vagy koppints egy kártyára, majd a dobozra.</p>
+  <div id="srt"></div>
+  <div class="sub-h" id="igazhamis"><span class="lt">02</span><h3>Negyven igaz vagy hamis állítás</h3></div>
+  <p>Az állítások a módszercsoportok sorrendjében követik egymást, az alapozás átalakításától a tervezői eszközökig. Válaszolj mindegyikre – az eredményed a ragadós sávban látszik.</p>
+  <div class="tfbox">
+    <div class="tfbar"><div class="tfscore" id="tfScore"></div><button class="chip" id="tfReset">↺ Újrakezdés</button></div>
+    <div class="tfgrid" id="tfGrid"></div>
+  </div>
+  <div class="sub-h" id="fogalomtar"><span class="lt">03</span><h3>Fogalmak A-tól Z-ig</h3></div>
+  <p>Az oldal 54 fogalma ábécérendben. Keress rá egy szóra, vagy szűrj módszercsoportra, és az „Ugrás a fejezethez” linkkel nézd meg a fogalom helyét az anyagban.</p>
+  <div id="gloss"></div>
+  <p class="gl-back"><a href="#top">↑ Vissza az elejére</a></p>
 </div></section>
 <section class="chap c-sky" id="tovabb"><div class="wrap">
   <div class="chhead"><div class="chnum">↗</div><div><div class="kicker">A sorozat többi része</div><h2>Az Alapozás tananyagai</h2><p class="lead">A káros süllyedések elleni védekezés az 5. állomás második része. A többi interaktív tananyag ugyanebben a rendszerben mutatja be az alapozás tervezésének lépéseit.</p></div></div>

@@ -1,0 +1,170 @@
+6fff024	<a href="#top">↑ Back to the top</a>
+e6058e7	The 54 terms of this page in alphabetical order. Search for a word or filter by method group, and use the “Go to the chapter” link to see where the term appears in the material.
+763b789	Terms from A to Z
+3188ca6	The statements follow the order of the method groups, from changing the foundation to the design measures. Answer all of them – your score is shown in the sticky bar.
+8dbac81	Forty true or false statements
+878457c	Each situation appears in one of the method groups. Drag the cards into the right box, or tap a card and then the box.
+807d3cc	Good decision or mistake?
+d3f006d	Check how much you remember from the four method groups! First decide whether fourteen decisions are good, then whether forty statements are true – you get a short explanation after every answer. At the end, the searchable glossary helps you revise.
+f0e99fc	Test and glossary
+1392c49	Final test · sorting game · true/false · glossary
+7929a62	Larger foundation area → lower contact pressure. Deeper foundation level → a better bearing layer and more excavated soil. But does the settlement always decrease? <b>Rotate the 3D model, drag the sliders</b> and watch the stress bulb, the influence depth and the settlement!
+6acb285	<a class="btn pri" href="#attekintes">Start with the overview →</a>⏎        <a class="btn ghost" href="#videok">▶ Videos</a>⏎        <a class="btn ghost" href="#teszt">Test and glossary</a>
+1a054d4	<b>40</b><span>true/false statements, 54 terms</span>
+6b83ead	<a href="#rendezo"><span>01</span>Sorting game</a><a href="#igazhamis"><span>02</span>True/false</a><a href="#fogalomtar"><span>03</span>Glossary</a>
+3e5d606	<a href="#attekintes" style="--dot:#6db2e2"><i></i>Overview</a>⏎      <a class="grp" href="#alapozas" style="--dot:#39c2a5"><b>1</b>Changing the foundation</a>⏎      <a class="grp" href="#tomorites" style="--dot:#e5ae47"><b>2</b>Mechanical compaction</a>⏎      <a class="grp" href="#szilarditas" style="--dot:#a28ce8"><b>3</b>Grouting, stabilisation</a>⏎      <a class="grp" href="#tervezoi" style="--dot:#f07a5c"><b>4</b>Design measures</a>⏎      <a href="#osszegzes" style="--dot:#6db2e2"><i></i>Summary</a>⏎      <a href="#videok" style="--dot:#6db2e2"><i></i>Video library</a>⏎      <a href="#teszt" style="--dot:#6db2e2"><i></i>Test</a>
+6dca278	It can: the drains shorten the drainage path of the pore water, so consolidation is completed sooner.
+09afba2	The waiting time of preloading cannot be shortened even with vertical drains.
+b2fa8cc	It is usually not more than 5 m; on average 0.5–0.8 m³ of soil per minute can be mixed.
+c23ccdb	The depth of mass stabilisation is usually 10–15 m.
+fd86cc4	For settlement compensation and lifting buildings back: the grout sheets formed in the cracks forced open under high pressure lift the soil.
+e77fe3b	Fracture/compensation grouting is most often used in tunnelling.
+99f439b	It works in sandy and silty soil, not in clay; it expands and forms a hard geocomposite with the soil – it is used for retrofit strengthening.
+1fd66ac	Two-component resin grouting is most effective in clay.
+c8c74d2	The stiff mortar bulbs do not penetrate the pores but displace and compact the surrounding soil – so it can also be used in silty and clayey soil.
+edcb306	In compaction grouting the mortar penetrates the pores and fills the voids.
+c000793	A strip footing deeper than 2–2.5 m is no longer economical – in that case pad footings with ground beams or caisson foundations are advisable.
+6a4a0f1	A strip footing can economically be taken as deep as 4–5 m.
+14219de	No match – try a shorter part of the word.
+cf9fd72	Go to the chapter →
+171078f	Filter by method group
+221e52f	Search the glossary
+60a6b6c	Search the terms… (e.g. drain, grouting, influence depth)
+f229b43	Piles, diaphragm walls: if a shallow foundation would give unacceptable settlements, this is in many cases the simplest, fastest and cheapest solution.
+02e61b4	Deep foundation
+56c2fdf	For silos and liquid storage tanks the rate of loading can be controlled; for bridge abutments the settlement depends on the construction time of the backfill.
+b3d0fe5	Staged loading
+759510c	The parts of the structure that are sensitive to settlement are built as late as possible. On saturated clay the build-up of pore water pressure calls for a slower rate of construction.
+5b98ad9	Construction sequence
+e4d241b	For a structure with large settlements: an oval wall opening, a flexible pipe and a protective sleeve – so the pipe can follow the movement.
+6517881	Flexible service connection
+c195930	A structural separation between long parts of a building that are loaded differently, so that they can settle independently; it is needed anyway because of thermal expansion.
+e38f26c	Settlement joint
+10c3c0c	A stiff, brittle wall built into a frame: it cannot follow the distortion of the frame opening, so it cracks. A hinged design is really advantageous where there is no such wall.
+c39dd71	Infill masonry
+1d5a786	The structure is either so stiff that it carries the stresses from differential settlement without damage, or so flexible that it follows the deformations without damage.
+8f56fd4	Stiff or flexible structure
+7441d74	With hinged connections, columns, beams and slabs can rotate, so no additional internal forces develop under differential settlement. This is the aim on ground prone to settlement.
+c724413	Statically determinate structure
+dd50af1	José A. Cuevas’s building in Mexico City from the 1930s: compensated foundation and ballast. After excavation the bottom of the pit heaved by up to 127 cm.
+e7bde16	El Moro (Lotería Nacional)
+1a2cbac	A temporary load on the rigid substructure. At El Moro it was placed up to the weight of the building (concrete blocks instead of gravel), then each day as much was removed as had been built in.
+dbdb59c	The time for which the preload stays on the site. Afterwards the load is removed, and only then is the building placed.
+bd6b04c	Waiting time – t<sub>p</sub>
+2af7cbb	The time-dependent compression of a saturated clay as the pore water drains out. In the simulator: U(t) = 1 − e<sup>−t/5</sup>, with t in months.
+06d1d79	Consolidation
+5bd70bf	A drainage element built into the soil that shortens the drainage path of the pore water – so consolidation is faster and the waiting time of preloading shorter. A gravel pile acts in the same way.
+55699f2	Vertical drain
+188b8d2	A load placed in advance forces at least part of the compression of the subsoil; afterwards the layer behaves as a preloaded one, and the compression under the final load is much smaller.
+ba9fcbd	Preloading
+09deed8	The stabilised area does not reach its final bearing capacity immediately: if needed, a load transfer layer of geotextile, geogrid and granular material is placed on it.
+78fe3c4	The 1.5 m wide, Ø 0.95 m rotating head of mass stabilisation at the bottom of the mixing shaft: it covers ≈ 1.2 m² per step and mixes 0.5–0.8 m³ of soil per minute.
+a834178	Mixing head
+cafc1c3	Mixing the soil in place with a binder. Its types: column mixing, panel (partial) mixing and mass stabilisation.
+246d4d9	Mixing the soil in place with a binder (lime, cement, gypsum, slag) using a mixing head mounted on an excavator. In peat and soft clay, usually not deeper than 5 m; it always starts from stable ground.
+2ab0512	An expanding grout that forms a hard geocomposite with the soil. It works in sandy and silty soil, not in clay; it is used for retrofit strengthening.
+18c8817	Two-component resin
+e2402a8	Filling an existing void – a cellar, mine gallery or shaft – by gravity or at low pressure, with improved cement mortar, supplemented by expanding polyurethane foam.
+2ae0800	The soil is fractured with a fast-setting grout under high pressure, and the grout sheets that form lift it. Most often used in tunnelling, for settlement compensation and lifting back.
+b124abc	Filling the crack network of fissured rock in the manner of permeation grouting, with a cement-based grout: for rock slopes, tunnels, rock under foundations and sealing.
+7ae2ceb	Stiff mortar bulbs are formed in stages at higher pressure; they displace and compact the surrounding soil. It can also be used in silt and clay.
+6a4f980	Cement slurry or cement–sand mortar through perforated pipes (every 50–100 cm, 7–10 atm), from the bottom upwards. Only soil coarser than 0.8–1 mm can be grouted with cement.
+39bf93f	Cement injection
+e43faff	It fills the voids at low pressure with a low-viscosity grout; the structure and the void volume of the soil do not change. In granular soil and coarse silt.
+4b2fbd4	The first step of grouting: cased percussion drilling, bailer or chisel boring, rotary drilling, driving or vibrating in drill pipes.
+adecddb	Placing a binder into the pores, cracks and voids of soil or rock through drilled or driven pipes. As the void volume decreases, strength and deformation behaviour improve.
+94deede	A bottom-feed vibrator: it displaces the soil sideways and discharges the gravel at its tip; penetration is also helped by hydraulic pressure and compressed air.
+fa6c9c2	Bottom-feed deep vibrator
+9b7d948	Similar to stone pillars, but granular columns of smaller diameter (Ø ≈ 0.6–1.0 m); a quiet, low-vibration method that also acts as a vertical drain.
+0444771	Gravel pile (vibro stone column)
+2bc9fd7	During pounding, granular material is fed under the weight and worked into the very soft subsoil by the tamping rig: it compacts the soil, and load-bearing pillars of Ø 2.0–3.5 m are formed.
+ba84324	The pause between the phases of dynamic compaction. Its duration is one of the design parameters, along with the weight, the drop height, the grid and the number of drops.
+fab5ef6	Rest period
+a9a40ec	The depth of improvement of dynamic compaction: d ≈ n·√(W·H) (W in tonnes, H in metres), n ≈ 0.5 for most soils. An estimate – the actual depth is confirmed by trial compaction.
+3b40826	Ménard–Mayne estimate
+37dbd37	Dropping a 6–30 t weight from 10–30 m; effective to a depth of at most 6–8 m, in loose granular deposits and fills, over large areas. Strong vibration – not next to buildings.
+0ac0fe0	A vibrating tube suspended from a crane that penetrates under its own weight to the bottom of the zone to be improved; in vibroflotation it is helped by water jetting.
+9cc731f	Deep vibrator
+c995d01	A deep vibrator of 25–40 cm diameter penetrates with water jetting, then compacts the soil while being withdrawn and backfilled with gravel. For loose granular soil and fill (fines content below about 10–12 %).
+b1a7a70	Deep compaction (vibroflotation)
+663d180	A separating and reinforcing synthetic layer: it may be needed under the replacement layer in soil replacement, and in the load transfer layer of mass stabilisation.
+6013feb	Geotextile, geogrid
+1061468	Safety against bearing failure must be verified both in the replacement layer and in the soil below its bottom: σ<sub>2</sub> = P/(B + 2·v·tan ϑ) + γ<sub>1</sub>·v.
+23eef0b	Check at the bottom of the replacement layer
+4f878e4	In the replacement layer the load spreads at the angle ϑ and is distributed over a width of B + 2·v·tan ϑ at its bottom – so the excavation is v·tan ϑ wider than the footing on each side.
+481fafa	Load spread angle – ϑ
+f86c140	Replacing the highly compressible soil below the foundation level with sandy gravel, crushed stone or crushed concrete, compacted in layers of at most 30 cm, above the groundwater; usually 50–80 cm thick.
+953143a	Soil replacement
+a7f175a	In the 3D simulator, the concrete and earthworks compared with the initial design (= 100): it shows what the smaller settlement costs.
+64086f0	Cost index
+04d24e2	As much soil is excavated as the weight that the structure puts back. If the excavated soil is heavier, with a sufficiently stiff RC raft the structure hardly moves at all.
+124ea53	Compensated foundation
+acf02cd	The foundation level may reach a deeper bearing layer, and the weight of the excavated soil relieves the subsoil.
+0d8bbcd	Twofold effect of a basement
+f54e69f	A strip footing deeper than 2–2.5 m is no longer economical: pad footings (or caisson foundations) are used instead, tied together at the top by ground beams.
+06f4330	Pad footings with ground beams
+df01985	The thickness of soil beside the footing above the foundation level. It is larger with a deeper foundation level, which increases the safety against bearing failure.
+dd40c61	Embedment
+3f4373a	Considered when a less compressible, better bearing layer lies within a few metres. The embedment and the safety against bearing failure increase, and the footing width can be reduced.
+a3115a7	Deeper foundation level
+e4969b6	Case A: soft clay on top, sand below – widening is effective. Case B: sand on top, soft clay below – under the wider footing the clay receives more stress, and the settlement may even increase.
+427e0c0	Cases A and B
+b8a9b95	A larger foundation area means lower contact pressure. Yet the settlement does not decrease proportionally: the footing is heavier, and the stress reaches deeper below it – the influence depth increases.
+584a730	Lower contact pressure
+a8791f6	The difference between the settlements of two points of the foundation – it distorts the structure and cracks the walls. How much can be tolerated is covered in the Settlement of shallow foundations module.
+15f6522	Differential settlement
+c2d6cbc	The compression modulus of soil without lateral strain; summation by layers: s = Σ Δσ<sub>z</sub> · Δh / E<sub>oed</sub>.
+b7ac217	Oedometer modulus – E<sub>oed</sub>
+2146fb2	The onion-shaped surface below the footing joining points of equal additional stress. It can be switched on in the 3D simulator; under a wider footing it reaches deeper.
+73829e0	Stress bulb
+961c50e	The additional vertical stress below a strip footing with the factors under the characteristic point: Δσ<sub>z</sub> = p<sub>0</sub> · k(z/B). The figures on this page use it.
+d0da24c	Kany’s stress calculation
+660ce70	The difference between the contact pressure and the geostatic stress at the foundation level: p<sub>0</sub> = σ<sub>base</sub> − σ<sub>g</sub>. This causes the compression – which is why excavation reduces it.
+d9b36e1	Additional stress – p<sub>0</sub>
+9b71721	The depth down to which the compression caused by the additional stress is taken into account: in Hungarian practice where Δσ<sub>z</sub> = σ<sub>g</sub>/5. Under a wider footing it is deeper.
+15dceba	Influence depth
+f653212	Artificial improvement of the properties of soils below a foundation that are hazardous with regard to settlement – by introducing foreign material and/or by compacting the soil.
+6706d40	Ground improvement
+85e9fe5	<b>Solution</b>Every situation is in its place. Press Start again to have another go.
+4b2efd3	<b>Get started!</b>Drag the cards into the right box – or tap a card and then the box.
+46b87e9	<b>Done!</b>You have sorted all ${SRT.length} situations, ${st.first} of them right first time.
+c6c9179	<b>✗ Not quite – ${it.t}</b>${it.e}
+0e0a8d2	Sorted: <b>${st.done}/${SRT.length}</b> · right first time: <b>${st.first}</b>
+cf7fb25	reduces harmful settlement
+e11ad1e	Good decision
+020ae72	Situations waiting to be sorted
+267d7d4	Solution
+207df9b	The other way round: the parts of the structure that are sensitive to settlement are built as late as possible (4/C).
+0b08a01	Building the settlement-sensitive parts as early as possible
+2796731	Long, differently loaded parts of the building can then settle independently of each other (4/B).
+b6be2f8	A settlement joint between differently loaded parts of the building
+e5a0255	Additional internal forces develop in the rigid connections, and the brittle masonry cracks too – a statically determinate structure is preferable (4/B).
+2163da4	A rigid-jointed frame with infill masonry on ground prone to settlement
+2aa5973	The drains shorten the drainage path of the pore water: consolidation, and so the waiting time, is shorter (4/A).
+6eb0acc	Preloading with vertical drains
+57911ae	Stabilisation must always start from stable ground – the rig chain stabilises the soil ahead of itself (3/F).
+4c0e448	Mass stabilisation started from the middle of the soft area
+46d175c	The stiff mortar bulbs displace and compact the surrounding soil, so it can also be used in fine-grained soil (3/B).
+bbec0aa	Compaction grouting in silty, clayey soil
+4475ce7	The cement grains cannot enter fine pores: only soil coarser than 0.8–1 mm can be grouted with cement (3/A).
+4b7dc94	Cement injection into fine sand or silt
+3c3aa05	The rammed granular material compacts the soft subsoil, and load-bearing pillars of Ø 2.0–3.5 m are formed (2/C).
+cfc9d88	Stone pillars in very soft, organic soil
+7c6300f	The 6–30 t weight causes strong vibration – it cannot be used near buildings (2/B).
+9599f6d	Dynamic compaction next to an existing building
+8496476	Vibroflotation is for compacting loose granular soils and fills; above about 10–12 % fines content it is no longer effective (2/A).
+e11b6f2	Deep compaction in loose sand or fill
+36f915b	Below the groundwater the replacement soil cannot be compacted properly – soil replacement is generally only possible above the groundwater (1/C).
+2cfd437	Soil replacement below the groundwater
+6a8c2bd	The foundation level may reach a better layer, and the excavated soil relieves the subsoil – the principle of a compensated foundation (1/B).
+87628ce	A basement when a better layer lies a few metres down
+6404a8c	Case B: on widening, the soft clay lower down receives more stress, and the settlement may even increase (1/A).
+e9583bd	A wider footing when there is soft clay below the sand
+ae9ddc0	Case A: the wider footing transfers part of the stress to the less compressible sand lower down (1/A).
+4770de1	A wider footing when there is sand below the soft clay
+548226d	Mistake
+296c4f3	has no effect, or makes it worse
+59e63f7	All
+dd8b1a5	Basics
+1b8f843	Ballast
+4e58769!	${n} / ${GL.length} terms
