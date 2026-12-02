@@ -391,6 +391,9 @@ main p, main li, main dd, main figcaption, main .insight, main .expl, main .tf .
   text-align: justify; text-justify: inter-word; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty;
 }
 main .qres p { text-align: center; }
+main .panel p.meth{text-align:center;text-align-last:center;margin:0 0 12px;padding:8px 14px;border-radius:10px;background:var(--card2);border:1px solid var(--line2);font-size:14.5px;line-height:1.5}
+main .panel p.meth b{color:var(--teal-ink)}
+@media (max-width:640px){main .panel p.meth .msep{display:none}main .panel p.meth .msub{display:block}}
 .nw { white-space: nowrap; }
 .nw, sub, sup, td, th, output, .mono, .chip, button, .kicker, .stat, .fact { hyphens: none; -webkit-hyphens: none; }
 main h1, main h2, main h3, main h4 { hyphens: none; }
