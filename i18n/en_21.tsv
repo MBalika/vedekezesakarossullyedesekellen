@@ -4,4 +4,4 @@ d8063b4	<div class="r"><span>area of the stress diagram: σ<sub>0</sub> · m<sub
 39b8eec	<div class="r"><span>contact pressure σ<sub>0</sub> = Q/B</span><b>${fmt(s0, 1)} kPa</b></div><div class="r"><span>influence depth m<sub>0</sub> = 2B</span><b>${fmt(M, 1)} m</b></div>
 d694486	 (unchanged)
 8f5c9aa	✓ the stress also reaches the sand
-f0ee6bc	<b>Stress calculation by Jáky’s method</b><span class="msep"> · </span><span class="msub">strip footing with the same load throughout (Q = 210 kN/m)</span>
+efe6555	<b>Stress calculation by Jáky’s method</b><span class="msep"> · </span><span class="msub">strip footing with the same load throughout (Q = 210 kN/m)</span>
