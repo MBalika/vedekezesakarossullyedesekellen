@@ -46,7 +46,7 @@ async def main():
         await rng('simD', 4.0); await rng('simN', 2000); await shot('sim2d_D4_N2000', '.simmain', 500)
         await click('#simViewSel button', 0); await click('#simProf button', 0); await click('#simMeth button', 0)
         # a/b ábrák
-        await shot('ab_14', P('abSvg')); await rng('abB', 4.2); await shot('ab_42', P('abSvg')); await shot('threecases', '#tcSvg')
+        await shot('ab_14', P('abSvg')); await rng('abB', 3); await shot('ab_30', P('abSvg')); await shot('threecases', '#tcSvg')
         await shot('bs_def', P('bsSvg')); await rng('bsN', 14); await rng('bsP', 3); await shot('bs_14_3', P('bsSvg')); await rng('bsN', 2); await rng('bsP', 3); await shot('bs_2_3', P('bsSvg')); await rng('bsP', 0); await rng('bsT', 40); await shot('bs_2_0_t40', P('bsSvg'))
         # 3. talajcsere
         await shot('tcs_def', '#talajcsere .sim'); await rng('tcsV', 1.5); await rng('tcsB', 2.0); await chk('tcsGw', True); await shot('tcs_v15_gw', '#talajcsere .sim'); await rng('tcsV', 0.3); await rng('tcsB', 0.6); await rng('tcsP', 500); await shot('tcs_min', '#talajcsere .sim')

@@ -1,0 +1,6 @@
+2f8d8fa	Strip footing with the same load throughout: Q = 210 kN/m (σ<sub>0</sub> = 150 kPa for the initial B = 1.4 m footing). Jáky’s stress distribution: σ<sub>0</sub> = Q/B, the influence depth is m<sub>0</sub> = 2B, and on the axis σ<sub>z</sub> = σ<sub>0</sub> · (m<sub>0</sub> − z)/m<sub>0</sub>. The area of the triangular stress diagram is σ<sub>0</sub> · m<sub>0</sub>/2 = Q, and at every depth σ<sub>z</sub> · (B + ξ) = Q, where ξ = B · z/(m<sub>0</sub> − z): a wider footing does not reduce the load, it only spreads it deeper and wider. Shaded: the stressed zone, with its boundary (σ<sub>z</sub> = 0) dashed; faint dashed lines: the initial state. The upper layer is 3.0 m thick; E<sub>s</sub> = 4 MPa (soft clay), 25 MPa (sand).
+d8063b4	<div class="r"><span>area of the stress diagram: σ<sub>0</sub> · m<sub>0</sub>/2</span><b>${fmt(s0, 1)} · ${fmt(M, 1)}/2 = ${fmt(s0 * M / 2, 0)} kN/m = Q</b></div>
+9962684	<div class="r"><span>settlement – case A</span><b>${fmt(sA, 1)} mm${ch(sA, sA0)}</b></div><div class="r"><span>settlement – case B</span><b>${fmt(sB, 1)} mm${ch(sB, sB0)}</b></div>
+39b8eec	<div class="r"><span>contact pressure σ<sub>0</sub> = Q/B</span><b>${fmt(s0, 1)} kPa</b></div><div class="r"><span>influence depth m<sub>0</sub> = 2B</span><b>${fmt(M, 1)} m</b></div>
+d694486	 (unchanged)
+8f5c9aa	✓ the stress also reaches the sand

@@ -64,28 +64,59 @@ window.SVpat = pat;
   draw();
 })();
 
-/* ---------- A/B rétegződés: a határmélység eléri-e a mélyebb réteget? (Kany, négyzetes alap, n = 5) ---------- */
+/* ---------- A/B rétegződés: ugyanaz a teher szélesebb alapon – Jáky-féle feszültségeloszlás sávalap alatt ---------- */
 (function abFig() {
-  const host = $('#abSvg'); if (!host) return; const r = $('#abB');
-  const KZB = [0, .05, .1, .2, .3, .4, .5, .6, .8, 1, 1.5, 2, 3, 4, 5, 10, 20], KK = [1, .981, .898, .694, .557, .47, .409, .362, .289, .234, .144, .094, .047, .028, .018, .005, .001];   // B/L = 1
-  const kany = (x) => { if (x >= 20) return KK[16]; let i = 0; while (KZB[i + 1] < x) i++; return KK[i] + (KK[i + 1] - KK[i]) * (x - KZB[i]) / (KZB[i + 1] - KZB[i]); };
-  const m0 = (B) => { let z = 0; while (z < 20 && 150 * kany(z / B) > 20 * (1 + z) / 5) z += .01; return z; };   // p0 = 150 kPa, γ = 20 kN/m³, D = 1 m
+  const host = $('#abSvg'); if (!host) return; const r = $('#abB'), out = $('#abOut');
+  /* Jáky (sávalap): σ0 = Q/B, m0 = 2B; a tengelyben σz = σ0·(m0 − z)/m0 (háromszög, területe σ0·m0/2 = Q);
+     z mélységben a B szélességen σz, kétoldalt ξ = B·z/(m0 − z) szélességen lineárisan zérusra csökken → σz·(B + ξ) = Q */
+  const Q = 210, B0 = 1.4, H1 = 3, E = { clay: 4000, sand: 25000 };   // kN/m; kiinduló szélesség (σ0 = 150 kPa); a felső réteg vastagsága (m); Es (kPa)
+  const sett = (B, E1, E2) => { const s0 = Q / B, m0 = 2 * B;   // s = ∫ σz/Es dz a határmélységig (mm)
+    return 1000 * (m0 <= H1 ? s0 * m0 / 2 / E1 : s0 * ((H1 - H1 * H1 / (2 * m0)) / E1 + (m0 - H1) ** 2 / (2 * m0) / E2)); };
   const draw = () => {
     const B = +r.value; window.U.fillRange(r); $(`[data-for="abB"]`).textContent = fmt(B, 1) + ' m';
-    const s = svg(host, 640, 316); pat(s); const M = m0(B);
-    [['A', 0, 'url(#pClay)', 'url(#pSand)', 'puha agyag', 'homok', true], ['B', 330, 'url(#pSand)', 'url(#pClay)', 'homok', 'puha agyag', false]].forEach(([nm, ox, c1, c2, n1, n2, good]) => {
-      const g = SV('g', { transform: `translate(${ox},0)` }, s); const k = 34, Y = 92, yB = Y + 3 * k, Hh = 316;
-      SV('rect', { x: 0, y: Y, width: 310, height: 3 * k, fill: c1 }, g); SV('rect', { x: 0, y: yB, width: 310, height: Hh - yB, fill: c2 }, g);
-      SV('text', { x: 8, y: Y + 18, text: n1, 'font-size': 12.5, 'font-weight': 700, class: 'hl' }, g); SV('text', { x: 8, y: Hh - 10, text: n2, 'font-size': 12.5, 'font-weight': 700, class: 'hl' }, g);
-      const cx = 155, w = B * k, ym = Y + M * k, reach = M > 3;
-      const col = reach ? (good ? '#39c2a5' : '#d4553a') : '#e5ae47', ink = reach ? (good ? '#0d7a68' : '#a63a23') : '#c2830c';
-      // az alap alatti, a határmélységig összenyomódó talajtömb
-      SV('rect', { x: cx - w / 2, y: Y + 8, width: w, height: Math.min(ym, Hh) - Y - 8, fill: col, opacity: .45, stroke: ink, 'stroke-width': 1.6 }, g);
-      if (ym < Hh) { SV('line', { x1: 40, y1: ym, x2: 300, y2: ym, stroke: ink, 'stroke-width': 2, 'stroke-dasharray': '7 4' }, g); SV('text', { x: 300, y: ym - 6, 'text-anchor': 'end', text: 'm_{0} = ' + fmt(M, 1) + ' m', 'font-size': 13, 'font-weight': 800, class: 'hl', style: `fill:${ink}` }, g); }
-      SV('rect', { x: cx - w / 2, y: Y, width: w, height: 8, fill: '#c3c7ca', stroke: '#4b5458' }, g); SV('rect', { x: cx - 7, y: Y - 26, width: 14, height: 26, fill: '#c3c7ca', stroke: '#4b5458' }, g);
+    const s0 = Q / B, M = 2 * B, s00 = Q / B0, M0 = 2 * B0, ref = Math.abs(B - B0) > 0.04, reach = M > H1;
+    const Hh = 334, nar = (host.clientWidth || 640) < 560, s = svg(host, nar ? 320 : 640, nar ? 2 * Hh : Hh); pat(s); const defs = s.querySelector('defs');   // keskeny helyen a két eset egymás alatt
+    const k = 32, ks = 0.5, Y = 92, Yb = Y + 8, cx = 140, yB = Yb + H1 * k;   // 1 m = 32 px; 1 kPa = 0,5 px; az alapsík Yb-n
+    [['A', 0, 'url(#pClay)', 'url(#pSand)', 'puha agyag', 'homok', true], ['B', 330, 'url(#pSand)', 'url(#pClay)', 'homok', 'puha agyag', false]].forEach(([nm, ox, c1, c2, n1, n2, good], i) => {
+      const g = SV('g', { transform: nar ? `translate(5,${i * Hh})` : `translate(${ox},0)` }, s);
+      const col = reach ? (good ? '#2fb397' : '#d4553a') : '#e5ae47', ink = reach ? (good ? 'var(--teal-ink)' : 'var(--coral-ink)') : 'var(--amber-ink)';   // a feliratszín sötét témában világosra vált
+      SV('rect', { x: 0, y: Y, width: 310, height: yB - Y, fill: c1 }, g); SV('rect', { x: 0, y: yB, width: 310, height: Hh - yB, fill: c2 }, g);
+      SV('text', { x: 8, y: Yb + 20, text: n1, 'font-size': 12.5, 'font-weight': 700, class: 'hl' }, g); SV('text', { x: 8, y: Hh - 10, text: n2, 'font-size': 12.5, 'font-weight': 700, class: 'hl' }, g);
+      // a feszültség tartománya (σz > 0): a mélységgel szélesedik és halványul, a határmélységben elfogy
+      const gr = SV('linearGradient', { id: 'abG' + nm, x1: 0, y1: Yb, x2: 0, y2: Yb + M * k, gradientUnits: 'userSpaceOnUse' }, defs);
+      SV('stop', { offset: 0, 'stop-color': col, 'stop-opacity': .5 }, gr); SV('stop', { offset: 1, 'stop-color': col, 'stop-opacity': .04 }, gr);
+      const half = (z) => B / 2 + B * z / (M - z), RB = [], LB = [];
+      for (let i = 0; i <= 90; i++) { const z = M * 0.995 * i / 90, hx = half(z) * k, y = Yb + z * k; RB.push([Math.min(310, cx + hx), y]); LB.push([Math.max(0, cx - hx), y]); }
+      const pp = (P) => P.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
+      SV('path', { d: `M${pp(RB)}L310 ${Yb + M * k}L0 ${Yb + M * k}L${pp(LB.slice().reverse())}Z`, fill: `url(#abG${nm})` }, g);
+      const vis = (P) => P.filter(q => q[0] > 0.5 && q[0] < 309.5);
+      [RB, LB].forEach(P => { const V = vis(P); if (V.length > 1) SV('path', { d: 'M' + pp(V), fill: 'none', stroke: ink, 'stroke-width': 1.3, 'stroke-dasharray': '5 4', opacity: .85 }, g); });
+      // a kiinduló állapot (B = 1,4 m): szaggatott feszültségábra és határmélység
+      if (ref) { SV('path', { d: `M${cx} ${Yb}L${cx + s00 * ks} ${Yb}L${cx} ${Yb + M0 * k}Z`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3', opacity: .7 }, g);
+        SV('line', { x1: 40, y1: Yb + M0 * k, x2: 300, y2: Yb + M0 * k, stroke: 'var(--ink)', 'stroke-width': 1.3, 'stroke-dasharray': '3 4', opacity: .6 }, g); }
+      // a feszültségábra a tengelyben: háromszög, területe σ0·m0/2 = Q – a szélesítéskor alacsonyabb, de mélyebbre ér
+      SV('line', { x1: cx, y1: Yb, x2: cx, y2: Math.min(Hh - 4, Yb + M * k + 10), stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '2 3', opacity: .7 }, g);
+      SV('path', { d: `M${cx} ${Yb}L${cx + s0 * ks} ${Yb}L${cx} ${Yb + M * k}Z`, fill: col, 'fill-opacity': .62, stroke: ink, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, g);
+      // a mélyebb réteg tetején ébredő feszültség
+      if (reach) { const sz = s0 * (1 - H1 / M), xz = cx + sz * ks; SV('circle', { cx: xz, cy: yB, r: 3.6, fill: col, stroke: ink, 'stroke-width': 1.6 }, g);
+        SV('text', { x: xz + 7, y: yB - 6, text: 'σ_{z} = ' + fmt(sz, 0) + ' kPa', 'font-size': 12, 'font-weight': 800, class: 'hl', style: `fill:${ink}` }, g); }
+      // határmélység
+      const ym = Yb + M * k; if (ym < Hh - 2) { SV('line', { x1: 40, y1: ym, x2: 300, y2: ym, stroke: ink, 'stroke-width': 2, 'stroke-dasharray': '7 4' }, g);
+        SV('text', { x: 300, y: ym - yB < 26 ? ym + 16 : ym - 6, 'text-anchor': 'end', text: 'm_{0} = 2B = ' + fmt(M, 1) + ' m', 'font-size': 13, 'font-weight': 800, class: 'hl', style: `fill:${ink}` }, g); }
+      // alaptest, fal, teher
+      SV('rect', { x: cx - B * k / 2, y: Y, width: B * k, height: 8, fill: '#c3c7ca', stroke: '#4b5458' }, g); SV('rect', { x: cx - 7, y: Y - 26, width: 14, height: 26, fill: '#c3c7ca', stroke: '#4b5458' }, g);
+      SV('line', { x1: cx, y1: 50, x2: cx, y2: Y - 34, stroke: 'var(--ink)', 'stroke-width': 2.4 }, g); SV('path', { d: `M${cx - 5} ${Y - 37}L${cx} ${Y - 28}L${cx + 5} ${Y - 37}Z`, fill: 'var(--ink)' }, g);
+      SV('text', { x: cx + 12, y: 64, text: 'Q = ' + fmt(Q, 0) + ' kN/m', 'font-size': 12, 'font-weight': 700, fill: 'var(--ink2)' }, g);
+      SV('text', { x: cx + 12, y: Y - 7, text: 'σ_{0} = ' + fmt(s0, 0) + ' kPa', 'font-size': 12.5, 'font-weight': 800, style: `fill:${ink}` }, g);
       SV('text', { x: 0, y: 22, text: EN ? 'Case ' + nm : nm + ' eset', 'font-size': 17, 'font-weight': 800, fill: 'var(--ink)' }, g);
-      SV('text', { x: 0, y: 44, text: reach ? (good ? '✓ a teher egy része a homokra jut' : '✗ a puha agyag is terhelést kap') : 'a határmélység még a felső rétegben van', 'font-size': 12.5, 'font-weight': 700, fill: reach ? (good ? 'var(--ok)' : 'var(--bad)') : 'var(--amber-ink)' }, g);
+      SV('text', { x: 0, y: 44, text: reach ? (good ? '✓ a feszültség a homokba is lejut' : '✗ a puha agyag is terhelést kap') : 'a határmélység még a felső rétegben van', 'font-size': 12.5, 'font-weight': 700, fill: reach ? (good ? 'var(--ok)' : 'var(--bad)') : 'var(--amber-ink)' }, g);
     });
+    // számok: talpfeszültség, határmélység, a feszültségábra területe és a süllyedés a két esetben
+    const sA = sett(B, E.clay, E.sand), sB = sett(B, E.sand, E.clay), sA0 = sett(B0, E.clay, E.sand), sB0 = sett(B0, E.sand, E.clay);
+    const ch = (v, v0) => !ref ? '' : Math.abs(v / v0 - 1) < 0.005 ? ' (változatlan)' : ' (' + (v > v0 ? '+' : '−') + pct(Math.abs(v / v0 - 1) * 100) + ')';
+    out.innerHTML = `<div class="r"><span>talpfeszültség σ<sub>0</sub> = Q/B</span><b>${fmt(s0, 1)} kPa</b></div><div class="r"><span>határmélység m<sub>0</sub> = 2B</span><b>${fmt(M, 1)} m</b></div>`
+      + `<div class="r"><span>süllyedés – A eset</span><b>${fmt(sA, 1)} mm${ch(sA, sA0)}</b></div><div class="r"><span>süllyedés – B eset</span><b>${fmt(sB, 1)} mm${ch(sB, sB0)}</b></div>`
+      + `<div class="r"><span>a feszültségábra területe: σ<sub>0</sub> · m<sub>0</sub>/2</span><b>${fmt(s0, 1)} · ${fmt(M, 1)}/2 = ${fmt(s0 * M / 2, 0)} kN/m = Q</b></div>`;
   };
   r.addEventListener('input', draw); draw();
 })();
