@@ -279,12 +279,11 @@ const strip = (host, steps, opt = {}) => {
   const soil = [{ to: 214, fill: 'url(#pSoft)' }, { to: GB, fill: 'url(#pSand)' }];
   const names = (g) => { layerName(g, 8, 208, 'tőzeg, puha agyag'); };
   /* forgó felsővázas kotró keverőszárral; a keverőfej (hx, hy) */
+  /* a gép a videók 3D-s kotrójának oldalnézeti képe (img/exc/ved_proc.webp – tools/exc_sprite.py), a kar végén a keverőszár */
   const exc = (g, x, hx, hy) => {
-    tracks(g, x - 30, 64, GY); R(x - 26, GY - 34, 54, 22, { rx: 3, fill: C.yel, stroke: C.yelD, 'stroke-width': 1.2 }, g); R(x - 22, GY - 31, 14, 13, { rx: 2, fill: '#cfe6f2', stroke: C.yelD }, g);
-    const bx = x - 4, by = GY - 34, ex = (bx + hx) / 2 - 10, ey = Math.min(by, hy) - 40;
-    P(`M${bx} ${by}L${ex} ${ey}L${hx} ${ey + 14}`, { stroke: C.yel, 'stroke-width': 7, fill: 'none', 'stroke-linejoin': 'round' }, g);
-    P(`M${bx} ${by}L${ex} ${ey}L${hx} ${ey + 14}`, { stroke: C.yelD, 'stroke-width': 1, fill: 'none', 'stroke-linejoin': 'round' }, g);
-    R(hx - 3, ey + 14, 6, hy - ey - 14 - 14, { fill: C.steel, stroke: C.steelD, 'stroke-width': .8 }, g);
+    const sc = (64 / 2.9) / 72, ey = GY - 74;
+    SV('image', { href: 'img/exc/ved_proc.webp', x: (hx - 21.0 * sc).toFixed(2), y: (GY - 316.8 * sc).toFixed(2), width: (389 * sc).toFixed(2), height: (322 * sc).toFixed(2), preserveAspectRatio: 'none' }, g);
+    R(hx - 3, ey + 12, 6, hy - ey - 12 - 14, { fill: C.steel, stroke: C.steelD, 'stroke-width': .8 }, g); R(hx - 6, ey + 8, 12, 7, { rx: 2, fill: '#3a4046', stroke: C.steelD, 'stroke-width': .8 }, g);
     R(hx - 12, hy - 16, 24, 16, { rx: 3, fill: '#5d646b', stroke: C.steelD }, g); for (let k = 0; k < 3; k++) L(hx - 14, hy - 12 + k * 5, hx + 14, hy - 12 + k * 5, { stroke: '#9aa1a6', 'stroke-width': 1.4 }, g);
   };
   const silo = (g, x) => { R(x, 70, 26, 56, { rx: 4, fill: '#d9dcdf', stroke: '#7c848c' }, g); P(`M${x} 126L${x + 13} 140L${x + 26} 126Z`, { fill: '#c6cacd', stroke: '#7c848c' }, g); tracks(g, x - 6, 38, GY); T(x + 13, EN ? 103 : 98, 'kötő-', { 'text-anchor': 'middle', 'font-size': EN ? 8.5 : 9.5, 'font-weight': 700, style: 'fill:#4b5258' }, g); if (!EN) T(x + 13, 109, 'anyag', { 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, style: 'fill:#4b5258' }, g); };

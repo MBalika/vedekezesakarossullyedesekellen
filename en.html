@@ -2131,9 +2131,14 @@ const animate = (dur, fn, done) => { const t0 = performance.now(); const st = (t
     for (let x = 30; x < front; x += 24) SV('line', { x1: x, x2: x, y1: gy, y2: gy + dpx, stroke: '#7d8387', 'stroke-width': 1 }, s);
     SV('rect', { x: 30, y: gy - 7, width: front - 30, height: 7, fill: 'url(#pGrav)' }, s);
     // kotró a stabilizált részen, maga előtt keverve
-    const ex = Math.max(86, front - 66); SV('rect', { x: ex - 52, y: gy - 16, width: 76, height: 9, rx: 4.5, fill: '#2f3337' }, s); SV('rect', { x: ex - 46, y: gy - 36, width: 62, height: 20, rx: 3, fill: '#e5ae47', stroke: '#8a5c05' }, s); SV('rect', { x: ex - 16, y: gy - 56, width: 28, height: 22, rx: 3, fill: '#e5ae47', stroke: '#8a5c05' }, s); SV('rect', { x: ex - 11, y: gy - 51, width: 18, height: 11, fill: '#9fc3d6', stroke: '#5b524a' }, s);
+    const ex = Math.max(86, front - 66);
     const mz = gy + dpx * (0.5 + 0.45 * Math.sin(performance.now() / 600)); const hx = Math.max(front + 20, ex + 44);
-    SV('path', { d: `M${ex + 10},${gy - 44} L${hx - 4},${gy - 64} L${hx},${mz}`, stroke: '#c2830c', 'stroke-width': 6, fill: 'none', 'stroke-linejoin': 'round' }, s); SV('circle', { cx: hx, cy: mz, r: 10, fill: '#4b5458', stroke: '#222' }, s); SV('path', { d: `M${hx - 7},${mz} h14 M${hx},${mz - 7} v14`, stroke: '#cfd3d6', 'stroke-width': 2 }, s);
+    { /* a gép a videók 3D-s kotrójának képe (img/exc/ved_wNN.webp); a képelem megmarad a képkockák között, hogy ne villogjon */
+      const EXW = { 22: [303, 322, 35.8, 316.8], 24: [316, 322, 34.4, 316.8], 26: [328, 322, 32.0, 316.8], 28: [341, 322, 30.6, 316.8], 30: [354, 322, 29.2, 316.8], 32: [367, 322, 27.8, 316.8], 34: [379, 322, 25.4, 316.8], 36: [392, 321, 24.0, 315.8], 38: [405, 316, 22.6, 310.8] }, K = 76 / 2.9, sc = K / 72, fq = Math.max(22, Math.min(38, Math.round(((hx - ex + 10) / K) * 5) * 2)), m = EXW[fq], X0 = hx - 4;
+      let im = host.__exIm; if (!im) { im = host.__exIm = SV('image', { preserveAspectRatio: 'none' }); Object.keys(EXW).forEach((k) => { new Image().src = 'img/exc/ved_w' + k + '.webp'; }); }
+      if (im.__k !== fq) { im.__k = fq; im.setAttribute('href', 'img/exc/ved_w' + fq + '.webp'); im.setAttribute('width', (m[0] * sc).toFixed(2)); im.setAttribute('height', (m[1] * sc).toFixed(2)); }
+      im.setAttribute('x', (X0 - m[2] * sc).toFixed(2)); im.setAttribute('y', (gy - m[3] * sc).toFixed(2)); im.setAttribute('transform', `translate(${(2 * X0).toFixed(2)} 0) scale(-1 1)`); s.appendChild(im); }
+    SV('path', { d: `M${hx - 4},${gy - 62} L${hx},${mz}`, stroke: '#6b7379', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, s); SV('circle', { cx: hx, cy: mz, r: 10, fill: '#4b5458', stroke: '#222' }, s); SV('path', { d: `M${hx - 7},${mz} h14 M${hx},${mz - 7} v14`, stroke: '#cfd3d6', 'stroke-width': 2 }, s);
     SV('rect', { x: W - 62, y: gy - 50, width: 48, height: 42, rx: 4, fill: '#c9412b' }, s); SV('text', { x: W - 38, y: gy - 24, 'text-anchor': 'middle', text: 'silo', 'font-size': 12, 'font-weight': 700, fill: '#fff' }, s); SV('path', { d: `M${W - 62},${gy - 20} C${W - 110},${gy - 8} ${ex + 34},${gy - 4} ${ex + 12},${gy - 22}`, stroke: '#222', 'stroke-width': 2, fill: 'none' }, s);
     if (prog > .12) SV('text', { x: 38, y: Hh - 12, text: 'stabilised block', 'font-size': 13, 'font-weight': 700, class: 'hl' }, s); SV('text', { x: W - 10, y: Hh - 12, 'text-anchor': 'end', text: 'peat, soft clay', 'font-size': 13, 'font-weight': 700, class: 'hl' }, s);
   };
@@ -2581,12 +2586,11 @@ const strip = (host, steps, opt = {}) => {
   const soil = [{ to: 214, fill: 'url(#pSoft)' }, { to: GB, fill: 'url(#pSand)' }];
   const names = (g) => { layerName(g, 8, 208, 'peat, soft clay'); };
   /* forgó felsővázas kotró keverőszárral; a keverőfej (hx, hy) */
+  /* a gép a videók 3D-s kotrójának oldalnézeti képe (img/exc/ved_proc.webp – tools/exc_sprite.py), a kar végén a keverőszár */
   const exc = (g, x, hx, hy) => {
-    tracks(g, x - 30, 64, GY); R(x - 26, GY - 34, 54, 22, { rx: 3, fill: C.yel, stroke: C.yelD, 'stroke-width': 1.2 }, g); R(x - 22, GY - 31, 14, 13, { rx: 2, fill: '#cfe6f2', stroke: C.yelD }, g);
-    const bx = x - 4, by = GY - 34, ex = (bx + hx) / 2 - 10, ey = Math.min(by, hy) - 40;
-    P(`M${bx} ${by}L${ex} ${ey}L${hx} ${ey + 14}`, { stroke: C.yel, 'stroke-width': 7, fill: 'none', 'stroke-linejoin': 'round' }, g);
-    P(`M${bx} ${by}L${ex} ${ey}L${hx} ${ey + 14}`, { stroke: C.yelD, 'stroke-width': 1, fill: 'none', 'stroke-linejoin': 'round' }, g);
-    R(hx - 3, ey + 14, 6, hy - ey - 14 - 14, { fill: C.steel, stroke: C.steelD, 'stroke-width': .8 }, g);
+    const sc = (64 / 2.9) / 72, ey = GY - 74;
+    SV('image', { href: 'img/exc/ved_proc.webp', x: (hx - 21.0 * sc).toFixed(2), y: (GY - 316.8 * sc).toFixed(2), width: (389 * sc).toFixed(2), height: (322 * sc).toFixed(2), preserveAspectRatio: 'none' }, g);
+    R(hx - 3, ey + 12, 6, hy - ey - 12 - 14, { fill: C.steel, stroke: C.steelD, 'stroke-width': .8 }, g); R(hx - 6, ey + 8, 12, 7, { rx: 2, fill: '#3a4046', stroke: C.steelD, 'stroke-width': .8 }, g);
     R(hx - 12, hy - 16, 24, 16, { rx: 3, fill: '#5d646b', stroke: C.steelD }, g); for (let k = 0; k < 3; k++) L(hx - 14, hy - 12 + k * 5, hx + 14, hy - 12 + k * 5, { stroke: '#9aa1a6', 'stroke-width': 1.4 }, g);
   };
   const silo = (g, x) => { R(x, 70, 26, 56, { rx: 4, fill: '#d9dcdf', stroke: '#7c848c' }, g); P(`M${x} 126L${x + 13} 140L${x + 26} 126Z`, { fill: '#c6cacd', stroke: '#7c848c' }, g); tracks(g, x - 6, 38, GY); T(x + 13, EN ? 103 : 98, 'binder', { 'text-anchor': 'middle', 'font-size': EN ? 8.5 : 9.5, 'font-weight': 700, style: 'fill:#4b5258' }, g); if (!EN) T(x + 13, 109, 'anyag', { 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, style: 'fill:#4b5258' }, g); };
@@ -3015,7 +3019,11 @@ const GUARD = (() => {
     // ezres tagolás
     s = s.replace(/(^|[^\d,.])(\d{1,3}) (\d{3})(?!\d)/g, '$1$2' + NNB + '$3');
     // operátorok
+    // szavak közötti nyíllánc: a nyíl a következő szóhoz tapad, előtte törhet a sor
+    s = s.replace(/([\p{L}\u00AD]{3}[)”]?) → (?=[(„]?[\p{L}\u00AD]{3})/gu, '$1 →' + NB);
     s = s.replace(/ ([=≤≥≈→←×±<>⇒]) /g, NB + '$1' + NB);
+    // sor eleji vagy zárójel utáni relációjel + érték („(≤ 25–30 m)”): a jel nem maradhat a sor végén
+    s = s.replace(/(^|[\s(\u00A0„])([≤≥≈<>~±]) (?=[\p{N}\p{L}(])/gu, '$1$2' + NB);
     s = s.replace(/([\p{N}\p{L})\]′″]) ([+−]) (?=[\p{N}\p{L}(])/gu, '$1' + NB + '$2' + NB);
     s = s.replace(/ \/ /g, NB + '/' + NB);
     // a · kettős szerepe
@@ -3243,6 +3251,114 @@ const RAG = (() => {
 window.RAG = RAG;
 setTimeout(() => RAG.run(), 600);
 if (window.Hyphenopoly && Hyphenopoly.hyphenators && Hyphenopoly.hyphenators[EN ? 'en-gb' : 'hu']) Hyphenopoly.hyphenators[EN ? 'en-gb' : 'hu'].then(() => setTimeout(() => RAG.run(), 300)).catch(() => {});
+
+/* fmtjust 2026-12-04: (1) a legalabb haromsoros szovegblokk mindig sorkizart, (2) a relaciojel az ertekehez tapad, (3) a szavak kozotti nyillanc a nyil elott torhet */
+(function () {
+  if (typeof window === 'undefined' || window.__fmtJust) return; window.__fmtJust = 1;
+  var NB = ' ', SHY = '­', doc = document;
+  var st = doc.createElement('style');
+  st.textContent = 'html body .fj.fj.fj.fj.fj{text-align:justify!important;hyphens:manual;-webkit-hyphens:manual}html body .fj.fj.fj.fj.fj-c{text-align-last:center!important}html body .fj.fj.fj.fj.fj-l{text-align-last:auto!important}html body .fj.fj.fj.fj>.fj-kc{text-align:center!important;text-align-last:center!important}html body .fj.fj.fj.fj>.fj-kl{text-align:left!important;text-align-last:auto!important}';
+  (doc.head || doc.documentElement).appendChild(st);
+  var SKIP = 'svg,math,.f,script,style,button,select,option,textarea,input,code,pre,table,nav,h1,h2,h3,h4,h5,h6,summary,label,.nojust,[contenteditable]';
+  var RE_REL = /(^|[\s( „])([≤≥≈<>~±]) (?=[\p{N}\p{L}(])/gu;
+  var RE_ARR = /([\p{L}­]{3}[)”]?)[  ]→[  ](?=[(„]?[\p{L}­]{3})/gu;
+  var RE_WORD = /^[(„]?[\p{L}]{6,}[.,;:!?)”]*$/u;
+  var hy = null, memo = new WeakMap(), busy = false, dirty = false, timer = 0, lastW = 0;
+  function root() { return doc.body; }
+  function fixText(n) {
+    var s = n.nodeValue, o = s;
+    if (/[≤≥≈<>~±] /.test(s)) s = s.replace(RE_REL, '$1$2' + NB);
+    if (s.indexOf('→') >= 0) s = s.replace(RE_ARR, '$1 →' + NB);
+    if (s !== o) n.nodeValue = s;
+  }
+  function lines(el, cap) {
+    var r = doc.createRange(); r.selectNodeContents(el); var rs = r.getClientRects(), tops = [];
+    for (var i = 0; i < rs.length; i++) { var q = rs[i]; if (!q.width || !q.height) continue; var f = false; for (var j = 0; j < tops.length; j++) if (Math.abs(tops[j] - q.top) < q.height * 0.6) { f = true; break; } if (!f) { tops.push(q.top); if (tops.length >= (cap || 3)) return tops.length; } }
+    return tops.length;
+  }
+  function glue(el) {
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var s = n.nodeValue, o = s; if (s.indexOf(' ') < 0) continue;
+      s = s.replace(/ ([=\u2264\u2265\u2248\u00D7\u00B1<>]) (?=\S)/g, NB + '$1' + NB).replace(/(\d) (?=[a-zA-Z\u00B5\u00B0%\u2030][\p{L}\u00B2\u00B3\/%]{0,4}(?![\p{L}]))/gu, '$1' + NB);
+      if (s !== o) n.nodeValue = s; }
+  }
+  function hyphenate(el) {
+    if (!hy || el.textContent.indexOf(SHY) >= 0) return;
+    var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (n) {
+      var p = n.parentElement; if (!p || p.closest('sub,sup,code,.nb,.nw,.f,.formula') || getComputedStyle(p).whiteSpace.indexOf('nowrap') >= 0) return;
+      var parts = n.nodeValue.split(' '), ch = false;
+      for (var i = 0; i < parts.length; i++) if (RE_WORD.test(parts[i])) { var h = hy(parts[i]); if (h && h !== parts[i]) { parts[i] = h; ch = true; } }
+      if (ch) n.nodeValue = parts.join(' ');
+    });
+  }
+  function check(el) {
+    if (el.closest(SKIP) || !el.offsetParent) return;
+    if (el.closest('.formula,.eq') && /[=\u2264\u2265\u2248]/.test(el.textContent)) return;   /* keplet: marad kozepen */
+    var w = el.clientWidth, len = el.textContent.length, m = memo.get(el);
+    if (m && m[0] === w && m[1] === len) return; memo.set(el, [w, len]);
+    var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16, lh = parseFloat(cs.lineHeight) || fs * 1.4;
+    if (el.offsetHeight < lh * 2.5) { if (el.classList.contains('fj') && lines(el) < 2) el.classList.remove('fj', 'fj-c', 'fj-l'); return; }
+    if (el.classList.contains('fj')) return;
+    var ta = cs.textAlign; if (ta === 'justify' && !el.classList.contains('rag')) return;
+    if (parseInt(cs.fontWeight, 10) >= 600 || fs >= 22 || cs.whiteSpace.indexOf('pre') === 0 || cs.whiteSpace === 'nowrap') return;
+    var kids = [], kl = 0;
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName === 'BR') continue; var kc = getComputedStyle(c), d = kc.display; if (d.indexOf('inline') === 0 || d === 'contents' || d === 'none') continue; if (kc.position === 'absolute' || kc.position === 'fixed') continue; if (d !== 'block' && d !== 'list-item') return; var k = lines(c, 3); if (k >= 3) return; kl += k; kids.push([c, kc.textAlign]); }
+    if (kids.length > 3) return;
+    if (lines(el, 3 + kl) < 3 + kl) return;
+    kids.forEach(function (q) { q[0].classList.add(q[1].indexOf('center') >= 0 ? 'fj-kc' : q[1] === 'justify' ? 'fj-kj' : 'fj-kl'); });
+    el.classList.add('fj', ta.indexOf('center') >= 0 ? 'fj-c' : 'fj-l'); glue(el); hyphenate(el);
+  }
+  function scan() {
+    if (busy) { dirty = true; return; } busy = true; dirty = false; window.__fmtJustBusy = 1;
+    var W = doc.documentElement.clientWidth;
+    if (lastW && W !== lastW) { memo = new WeakMap(); doc.querySelectorAll('.fj').forEach(function (e) { e.classList.remove('fj', 'fj-c', 'fj-l'); }); }
+    lastW = W;
+    var w = doc.createTreeWalker(root(), NodeFilter.SHOW_TEXT), seen = new Set(), disp = new Map();
+    function isInline(e) { var d = disp.get(e); if (d === undefined) { d = getComputedStyle(e).display.indexOf('inline') === 0; disp.set(e, d); } return d; }
+    function step() {
+      var t0 = performance.now(), n;
+      while ((n = w.nextNode())) {
+        if (n.nodeValue.length > 2 && n.nodeValue.trim()) {
+          var el = n.parentElement;
+          if (el && !el.closest('svg,script,style,textarea,code,pre')) {
+            fixText(n);
+            while (el && el !== doc.body && isInline(el)) el = el.parentElement;
+            if (el && !seen.has(el)) { seen.add(el); check(el); }
+          }
+        }
+        if (performance.now() - t0 > 10) { setTimeout(step, 0); return; }
+      }
+      busy = false; window.__fmtJustBusy = 0; if (dirty) later(200);
+    }
+    step();
+  }
+  function later(ms) { clearTimeout(timer); timer = setTimeout(scan, ms || 250); }
+  function start() {
+    scan();
+    var H = window.Hyphenopoly;
+    if (H && H.hyphenators) { var en = (doc.documentElement.lang || 'hu').toLowerCase().indexOf('en') === 0; var pr = H.hyphenators[en ? 'en-gb' : 'hu'] || H.hyphenators[en ? 'en-us' : 'hu']; if (pr && pr.then) pr.then(function (f) { hy = function (s) { return f(s); }; doc.querySelectorAll('.fj').forEach(hyphenate); }).catch(function () {}); }
+    try { new MutationObserver(function (recs) {
+      var ch = false;
+      for (var a = 0; a < recs.length; a++) { var r0 = recs[a]; if (r0.type !== 'attributes') { ch = true; continue; } var t0 = r0.target; if (t0.classList && t0.classList.contains('rag') && !t0.classList.contains('fj')) { memo.delete(t0); check(t0); } }
+      if (!ch) return;
+      if (busy || recs.length > 40) { later(300); return; }
+      var seen = new Set(), k = 0;
+      for (var i = 0; i < recs.length; i++) {
+        if (recs[i].type === 'attributes') continue; var t = recs[i].target, e = t.nodeType === 1 ? t : t.parentElement; if (!e || !e.isConnected || e.closest('svg,script,style,textarea,code,pre')) continue;
+        var w = doc.createTreeWalker(t, NodeFilter.SHOW_TEXT), n = t.nodeType === 3 ? t : w.nextNode();
+        while (n) { if (++k > 300) { later(300); return; } if (n.nodeValue.length > 2 && n.nodeValue.trim()) { fixText(n); var el = n.parentElement; while (el && el !== doc.body && getComputedStyle(el).display.indexOf('inline') === 0) el = el.parentElement; if (el && !seen.has(el)) { seen.add(el); check(el); } } n = t.nodeType === 3 ? null : w.nextNode(); }
+      }
+    }).observe(root(), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    addEventListener('resize', function () { later(250); });
+    addEventListener('load', function () { later(300); });
+    doc.addEventListener('click', function () { later(450); }, true);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { memo = new WeakMap(); later(100); });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
+})();
+/* /fmtjust */
 
 </script>
 <script type="module">
