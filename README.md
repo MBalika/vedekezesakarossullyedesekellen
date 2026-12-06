@@ -8,7 +8,7 @@ Interaktív tananyag a BME Építőmérnöki Kar *Alapozás* tárgyához – a *
 - 3D süllyedés-szimulátor (three.js): kisebb talpnyomás, mélyebb alapsík, 4 talajprofil, Jáky- és rugalmas féltér-módszer, határmélység, feszültségbura, deformálódó talaj
 - interaktív ábrák: módszerválasztó, A/B rétegződés, pince és kompenzáció, talajcsere-kalkulátor, vibroflotáció, dinamikus tömörítés, kőtömzs, kavicscölöp-raszter, injektálhatóság, tömegstabilizáció, előterhelés (e–log σ′), Mexikóváros, keretek, süllyedési hézag, építési ütem
 - 2 animációs videó (`video/tj1.html` talajcsere, `video/tj7.html` előterhelés – önálló HTML-lejátszók)
-- 8 valós felvétel a BME Építőmérnöki Kar YouTube-csatornájáról „Nézd meg élőben is!” kártyákon (talajjavítások áttekintése, vibroflotáció, döngölés/kőtömzs, vibrált kőoszlop, injektálás, mélykeverés/tömegstabilizáció, jet-grouting, cölöpalapozások); lejátszás youtube-nocookie beágyazással
+- 8 technológiai bemutató videó a BME Építőmérnöki Kartól „Így néz ki a valóságban” kártyákon (talajjavítások áttekintése, vibroflotáció, döngölés/kőtömzs, vibrált kőoszlop, injektálás, mélykeverés/tömegstabilizáció, jet-grouting, cölöpalapozások); lejátszás youtube-nocookie beágyazással
 - formázás: sorkizárás, magyar elválasztás (Hyphenopoly, `vendor/hyphenopoly/`), nem törő egységek (`src/guard.js`)
 - fejezetenkénti kvízek; a végén „Teszt és fogalomtár”: rendező játék (jó döntés vagy hiba?), 40 igaz/hamis állítás (20/20), 54 fogalmas, kereshető fogalomtár ugrással a fogalom helyére (`src/teszt.js`)
 

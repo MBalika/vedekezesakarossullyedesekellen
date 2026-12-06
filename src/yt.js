@@ -1,4 +1,4 @@
-/* ===== BME Építőmérnöki Kar – YouTube-felvételek („Nézd meg élőben is!” kártyák) ===== */
+/* ===== BME Építőmérnöki Kar – technológiai bemutató videók („Így néz ki a valóságban” kártyák) ===== */
 (function () {
   const { $, $$ } = window.U;
   // a felhasznált videók adatai (cím, hossz, lejátszási lista, a polaroidok feliratai)
@@ -62,7 +62,7 @@
       [1, 2, 3, 4].map((k) => mk('figure', { class: 'ytc-pol p' + k, onclick: go }, mk('img', { src: img(id, `p${k}.jpg`), alt: caps[k - 1] || '', loading: 'lazy', decoding: 'async' }), mk('figcaption', {}, caps[k - 1] || ''))),
       mk('button', { class: 'ytc-main', type: 'button', onclick: go, 'aria-label': 'Videó lejátszása: ' + y.title }, mk('img', { src: img(id, 't.jpg'), alt: '', loading: 'lazy', decoding: 'async' }), mk('span', { class: 'ytc-yt' })));
     el.append(
-      mk('div', { class: 'ytc-head' }, mk('div', { class: 'ytc-kick' }, el.dataset.kick || y.kick), mk('div', { class: 'ytc-title' }, 'Nézd meg élőben is!')),
+      mk('div', { class: 'ytc-head' }, mk('div', { class: 'ytc-kick' }, el.dataset.kick || y.kick), mk('div', { class: 'ytc-title' }, 'Így néz ki a valóságban')),
       mk('div', { class: 'ytc-qr' }, mk('img', { src: img(id, 'qr.png'), alt: 'QR-kód: youtu.be/' + id, loading: 'lazy' })),
       board,
       mk('div', { class: 'ytc-bar' }, mk('span', { class: 'ytc-logo', 'aria-hidden': 'true' }),

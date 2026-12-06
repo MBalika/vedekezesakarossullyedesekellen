@@ -25,10 +25,10 @@ CLASSIC = ['app.js', 'widgets1.js', 'widgets2.js', 'proc.js', 'data.js', 'yt.js'
 FILES = ['index.src.html', *CLASSIC, 'sim3d.js']
 META = {
   'hu': ('Védekezés a káros süllyedések ellen',
-         'Interaktív tananyag: kisebb talpnyomás, mélyebb alapsík, talajcsere, tömörítés, injektálás, tömegstabilizáció, előterhelés – 3D szimulátorral, valós felvételekkel, kvízekkel.',
+         'Interaktív tananyag: kisebb talpnyomás, mélyebb alapsík, talajcsere, tömörítés, injektálás, tömegstabilizáció, előterhelés – 3D szimulátorral, a BME Építőmérnöki Kar technológiai bemutató videóival, kvízekkel.',
          'BME Alapozás · interaktív tananyag 3D süllyedés-szimulátorral, videókkal és kvízekkel.', 'hu'),
   'en-GB': ('Protection against harmful settlement',
-            'Interactive learning module: lower contact pressure, deeper foundation level, soil replacement, compaction, grouting, mass stabilisation, preloading – with a 3D simulator, real footage and quizzes.',
+            'Interactive learning module: lower contact pressure, deeper foundation level, soil replacement, compaction, grouting, mass stabilisation, preloading – with a 3D simulator, the technology demonstration videos of the BME Faculty of Civil Engineering and quizzes.',
             'BME Foundation Engineering · interactive module with a 3D settlement simulator, videos and quizzes.', 'en-gb'),
 }
 ALT = f'<link rel="alternate" hreflang="hu" href="{SITE}/">\n<link rel="alternate" hreflang="en" href="{SITE}/en">\n<link rel="alternate" hreflang="x-default" href="{SITE}/">\n'
