@@ -200,7 +200,7 @@ const animate = (dur, fn, done) => { const t0 = performance.now(); const st = (t
 (function injMethods() {
   const host = $('#injSvg'); if (!host) return;
   const M = [
-    { n: 'Itatásos injektálás', e: 'Kis nyomással, a talaj szerkezetének megbontása nélkül töltjük ki a szemcsék közötti hézagokat. A hézagtérfogat közben nem változik meg, csak a hézagok kerülnek kitöltésre. Az injektálás csőfelhúzás közben, alulról felfelé, szakaszonként halad; a besajtolt mennyiséget és a nyomást folyamatosan mérik.',
+    { n: 'Itatásos injektálás', e: 'Kis nyomással, a talaj szerkezetének megbontása nélkül töltjük ki a szemcsék közötti hézagokat. A hézagtérfogat közben nem változik meg, csak a hézagok kerülnek kitöltésre. Az injektálás csőfelhúzás közben, alulról felfelé, szakaszonként halad; a besajtolt mennyiséget és a nyomást folyamatosan mérik. Laza, nagy hézagú feltöltésben fordítva, felülről lefelé injektálnak: ott a már kiinjektált felső zóna zárja le a felszín felé az utat, így mélyebben a habarcs nem tör fel (lásd a kedvezőtlen altalaj tananyagát).',
       soil: 'szemcsés talajok és durva iszapok', mat: 'kis viszkozitású anyag: cementtej, mikrocement, vízüveg alapú vagy műgyanta oldat', pr: 'kicsi – a talaj nem reped meg',
       use: ['meglévő alapok utólagos megerősítése', 'tömítő függöny munkagödör vagy gát alatt', 'laza homok szilárdítása alagút- és munkagödör-építés előtt'],
       lab: 'a szemcsék helyben maradnak, csak a hézagok telnek ki' },
